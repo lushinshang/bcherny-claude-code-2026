@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="從本機堆疊終端機視窗演進為雲端專案編排與自動驗證軌道的社論插畫">
+  <title>社論風格主視覺：從本機終端機分頁到雲端專案編排</title>
+  <desc>無文字抽象建築插畫。左側深色緊密堆疊的格線面板象徵本機終端機多開分頁與頻繁切換脈絡，向右透過流動的弧線舒展成雲端浮動工作空間、整齊節點與平靜的驗證軌道。</desc>
+  <!-- 靜態屬性即完成狀態；動畫只播一次，最晚於 1.7s 結束 -->
+  <style>
+    .flow { stroke-dasharray: 1; animation: draw .9s cubic-bezier(.45, 0, .2, 1) both; }
+    .flow-2 { animation-delay: .12s; }
+    /* 8 8 虛線重複 20 組（320）後接 320 空隙，繪製完成時與原虛線一致 */
+    .flow-3 {
+      stroke-dasharray: 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 8 328;
+      animation: draw-dashed .9s cubic-bezier(.45, 0, .2, 1) .24s both;
+    }
+    .node { animation: settle .6s ease-out both; }
+    .n0 { animation-delay: .4s; }
+    .n1 { animation-delay: .7s; }
+    .n2 { animation-delay: .8s; }
+    .n3 { animation-delay: .9s; }
+    .n4 { animation-delay: 1s; }
+    .n5 { animation-delay: 1.1s; }
+    @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+    @keyframes draw-dashed { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+    @keyframes settle { from { opacity: .4; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .flow-3, .node { animation: none; stroke-dashoffset: 0; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8edf4"/>
+      <stop offset="55%" stop-color="#f1f3f6"/>
+      <stop offset="100%" stop-color="#e3eaf6"/>
+    </linearGradient>
+    <linearGradient id="cobaltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0038ff"/>
+      <stop offset="100%" stop-color="#0022a8"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f7b6c" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0038ff" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="cloudCard" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#edf2fa" stop-opacity="0.92"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#111318" flood-opacity="0.10"/>
+    </filter>
+    <filter id="tightShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#111318" flood-opacity="0.14"/>
+    </filter>
+    <pattern id="gridDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#9aa5b8" fill-opacity="0.32"/>
+    </pattern>
+  </defs>
+
+  <!-- Editorial Paper Background -->
+  <rect width="1200" height="675" fill="url(#bgGrad)"/>
+  <rect width="1200" height="675" fill="url(#gridDots)"/>
+
+  <!-- Subtle architectural horizon bands -->
+  <path d="M0 540 Q 320 490 620 535 T 1200 495 L 1200 675 L 0 675 Z" fill="#dfe6f0" opacity="0.7"/>
+  <path d="M0 595 Q 400 560 760 590 T 1200 560 L 1200 675 L 0 675 Z" fill="#d2dbe8" opacity="0.55"/>
+
+  <!-- Soft geometric sun/orbit behind right cloud hub -->
+  <circle cx="885" cy="285" r="210" fill="none" stroke="#cfd6e0" stroke-width="1.5" stroke-dasharray="6 8"/>
+  <circle cx="885" cy="285" r="150" fill="#dbe6ff" fill-opacity="0.45"/>
+  <circle cx="885" cy="285" r="95" fill="none" stroke="#0038ff" stroke-width="1" stroke-opacity="0.25"/>
+
+  <!-- LEFT: Cramped stacked local terminal panes (graphite dark) -->
+  <g filter="url(#tightShadow)">
+    <!-- Back pane 1 -->
+    <rect x="82" y="145" width="215" height="165" rx="6" fill="#232833" transform="rotate(-5 190 227)"/>
+    <rect x="98" y="168" width="110" height="8" rx="4" fill="#464e5e" transform="rotate(-5 190 227)"/>
+    <rect x="98" y="188" width="165" height="6" rx="3" fill="#3a4252" transform="rotate(-5 190 227)"/>
+    <rect x="98" y="206" width="140" height="6" rx="3" fill="#3a4252" transform="rotate(-5 190 227)"/>
+    <rect x="98" y="232" width="120" height="6" rx="3" fill="#525c70" transform="rotate(-5 190 227)"/>
+    <rect x="98" y="250" width="170" height="6" rx="3" fill="#3a4252" transform="rotate(-5 190 227)"/>
+
+    <!-- Back pane 2 -->
+    <rect x="115" y="210" width="225" height="175" rx="6" fill="#1b2029" transform="rotate(3 227 297)"/>
+    <circle cx="136" cy="228" r="4" fill="#6b7485"/>
+    <circle cx="150" cy="228" r="4" fill="#6b7485"/>
+    <rect x="132" y="252" width="135" height="7" rx="3.5" fill="#4f5869"/>
+    <rect x="132" y="272" width="178" height="6" rx="3" fill="#323947"/>
+    <rect x="132" y="290" width="150" height="6" rx="3" fill="#323947"/>
+    <rect x="132" y="308" width="168" height="6" rx="3" fill="#323947"/>
+    <rect x="132" y="334" width="90" height="8" rx="4" fill="#d97706" fill-opacity="0.75"/>
+
+    <!-- Front cramped pane 3 -->
+    <rect x="148" y="285" width="232" height="190" rx="6" fill="#111318" stroke="#3c4860" stroke-width="1.5"/>
+    <rect x="148" y="285" width="232" height="28" rx="6" fill="#1d222c"/>
+    <circle cx="166" cy="299" r="4.5" fill="#ef4444" fill-opacity="0.85"/>
+    <circle cx="182" cy="299" r="4.5" fill="#f59e0b" fill-opacity="0.85"/>
+    <circle cx="198" cy="299" r="4.5" fill="#4f5869"/>
+    <!-- Tab bars signifying juggling -->
+    <rect x="218" y="293" width="38" height="12" rx="2" fill="#323947"/>
+    <rect x="262" y="293" width="38" height="12" rx="2" fill="#252b36"/>
+    <rect x="306" y="293" width="38" height="12" rx="2" fill="#252b36"/>
+    <!-- Dense abstract lines -->
+    <rect x="170" y="335" width="110" height="7" rx="3.5" fill="#6ea0ff" fill-opacity="0.75"/>
+    <rect x="170" y="355" width="175" height="6" rx="3" fill="#3f4758"/>
+    <rect x="170" y="373" width="142" height="6" rx="3" fill="#3f4758"/>
+    <rect x="170" y="391" width="184" height="6" rx="3" fill="#3f4758"/>
+    <rect x="170" y="409" width="118" height="6" rx="3" fill="#3f4758"/>
+    <rect x="170" y="435" width="60" height="10" rx="2" fill="#f59e0b" fill-opacity="0.85"/>
+    <rect x="240" y="435" width="84" height="10" rx="2" fill="#2c3342"/>
+  </g>
+
+  <!-- TRANSITION: Smooth sweeping architectural ribbons from left chaos to right orchestration -->
+  <path class="flow" pathLength="1" d="M 380 350 C 480 350, 500 220, 625 220" fill="none" stroke="url(#tealGrad)" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+  <path class="flow flow-2" pathLength="1" d="M 380 375 C 500 375, 520 300, 645 300" fill="none" stroke="#0038ff" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+  <path class="flow-3" d="M 380 400 C 510 400, 540 415, 675 415" fill="none" stroke="#464e5e" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" opacity="0.7"/>
+  <!-- Small amber spark node marking human decision checkpoint -->
+  <g class="node n0">
+    <circle cx="516" cy="316" r="10" fill="#fffdf9" stroke="#d97706" stroke-width="3"/>
+    <circle cx="516" cy="316" r="4" fill="#d97706"/>
+  </g>
+
+  <!-- RIGHT: Spacious orchestrated cloud workspace -->
+  <g filter="url(#softShadow)">
+    <!-- Upper-left floating subagent tile -->
+    <g class="node n1">
+    <rect x="625" y="135" width="195" height="105" rx="10" fill="url(#cloudCard)" stroke="#cfd6e0" stroke-width="1.5"/>
+    <rect x="645" y="158" width="44" height="44" rx="8" fill="#0f7b6c" fill-opacity="0.14"/>
+    <path d="M658 180 l6 6 l12 -13" fill="none" stroke="#0f7b6c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="703" y="164" width="95" height="10" rx="5" fill="#111318" fill-opacity="0.85"/>
+    <rect x="703" y="184" width="68" height="7" rx="3.5" fill="#8d97aa"/>
+    <rect x="645" y="216" width="153" height="6" rx="3" fill="#dbe3ef"/>
+    <rect x="645" y="216" width="118" height="6" rx="3" fill="#0f7b6c"/>
+    </g>
+
+    <!-- Center-right primary Project Orchestrator card -->
+    <g class="node n2">
+    <rect x="645" y="262" width="380" height="142" rx="12" fill="#ffffff" stroke="#111318" stroke-width="2"/>
+    <rect x="645" y="262" width="10" height="142" rx="5" fill="url(#cobaltGrad)"/>
+    <!-- Abstract cloud crest -->
+    <path d="M685 322 h38 a12 12 0 0 0 2 -24 a18 18 0 0 0 -34 -5 a13 13 0 0 0 -6 29 z" fill="#0038ff" fill-opacity="0.12" stroke="#0038ff" stroke-width="2.2"/>
+    <!-- Clean progress tracks -->
+    <rect x="752" y="294" width="165" height="12" rx="6" fill="#111318"/>
+    <rect x="752" y="319" width="235" height="8" rx="4" fill="#cfd6e0"/>
+    <rect x="752" y="319" width="190" height="8" rx="4" fill="#0038ff"/>
+    <rect x="752" y="340" width="235" height="8" rx="4" fill="#cfd6e0"/>
+    <rect x="752" y="340" width="215" height="8" rx="4" fill="#0f7b6c"/>
+    <rect x="752" y="361" width="235" height="8" rx="4" fill="#cfd6e0"/>
+    <rect x="752" y="361" width="140" height="8" rx="4" fill="#d97706"/>
+    <!-- Small status orb -->
+    <circle cx="992" cy="299" r="9" fill="#0f7b6c"/>
+    <path d="M988 299 l3 3 l6 -6" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Bottom-right autonomous verification & routine track -->
+    <g class="node n3">
+    <rect x="675" y="426" width="265" height="96" rx="10" fill="url(#cloudCard)" stroke="#cfd6e0" stroke-width="1.5"/>
+    <circle cx="712" cy="474" r="22" fill="none" stroke="#0038ff" stroke-width="3" stroke-dasharray="102 38" stroke-linecap="round"/>
+    <circle cx="712" cy="474" r="8" fill="#0038ff"/>
+    <rect x="752" y="454" width="150" height="10" rx="5" fill="#111318" fill-opacity="0.8"/>
+    <rect x="752" y="476" width="120" height="7" rx="3.5" fill="#8d97aa"/>
+    <rect x="752" y="492" width="160" height="7" rx="3.5" fill="#b4bece"/>
+    </g>
+
+    <!-- Upper-right satellite artifact card -->
+    <g class="node n4">
+    <rect x="855" y="105" width="210" height="130" rx="10" fill="url(#cloudCard)" stroke="#cfd6e0" stroke-width="1.5"/>
+    <rect x="875" y="128" width="170" height="58" rx="6" fill="#111318"/>
+    <!-- Mini play chevron (abstract explanatory artifact/video) -->
+    <polygon points="952,145 952,169 972,157" fill="#6ea0ff"/>
+    <rect x="875" y="198" width="110" height="8" rx="4" fill="#464e5e"/>
+    <rect x="875" y="213" width="155" height="6" rx="3" fill="#b4bece"/>
+    </g>
+  </g>
+
+  <!-- Vertical connector nodes tying the cloud orchestra -->
+  <g class="node n5">
+  <line x1="820" y1="188" x2="855" y2="188" stroke="#0038ff" stroke-width="2" stroke-opacity="0.45"/>
+  <line x1="940" y1="235" x2="940" y2="262" stroke="#0038ff" stroke-width="2" stroke-opacity="0.5"/>
+  <line x1="808" y1="404" x2="808" y2="426" stroke="#0f7b6c" stroke-width="2" stroke-opacity="0.6"/>
+  <circle cx="808" cy="404" r="4.5" fill="#0f7b6c"/>
+  <circle cx="940" cy="262" r="4.5" fill="#0038ff"/>
+  </g>
+
+  <!-- Subtle bottom editorial accent bar -->
+  <rect x="80" y="612" width="1040" height="2" fill="#111318" fill-opacity="0.16"/>
+  <rect x="80" y="612" width="180" height="3" fill="#0038ff"/>
+</svg>

@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>告別本機分頁之後：Boris Cherny 2026 年末的 12 個 Claude Code 習慣深度導讀</title>
+<meta name="description" content="深度解析 Claude Code 創作者 Boris Cherny 2026-12-23 發表的 12 個工作習慣，結合 4 支公開影片時間線、Auto Mode 與 Code Review 官方文章數據，以及資安與台灣中小型團隊落地檢視。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="告別本機分頁之後：Boris Cherny 2026 年末的 12 個 Claude Code 習慣深度導讀">
+<meta property="og:description" content="深度解析 Claude Code 創作者 Boris Cherny 2026-12-23 發表的 12 個工作習慣，結合 4 支公開影片時間線、Auto Mode 與 Code Review 官方文章數據，以及資安與台灣中小型團隊落地檢視。">
+<meta property="og:image" content="https://lushinshang.github.io/bcherny-claude-code-2026/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="從本機堆疊終端機視窗演進為雲端專案編排與自動驗證軌道的社論插畫">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="告別本機分頁之後：Boris Cherny 2026 年末的 12 個 Claude Code 習慣深度導讀">
+<meta name="twitter:description" content="深度解析 Claude Code 創作者 Boris Cherny 2026-12-23 發表的 12 個工作習慣，結合 4 支公開影片時間線、Auto Mode 與 Code Review 官方文章數據，以及資安與台灣中小型團隊落地檢視。">
+<meta name="twitter:image" content="https://lushinshang.github.io/bcherny-claude-code-2026/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/bcherny-claude-code-2026/">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: editorial-graphite */
+:root{--bg:#f1f3f6;--surface:#ffffff;--ink:#111318;--muted:#464e5e;--line:#cfd6e0;--accent:#0038ff;--accent-ink:#0029cc;--note:#e8edf4;--code:#e3e8f0;--link:#0034d9;--card:#ffffff;--card-line:#111318;--shadow:0 10px 28px rgba(17,19,24,.07);--th-signal:#0038ff;--th-on-accent:#ffffff;--th-font-body:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--th-font-display:"PingFang TC","Hiragino Sans CNS","Helvetica Neue",Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;--th-font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--th-radius:2px;--th-radius-card:2px;--th-radius-note:0px;--th-radius-code:3px;--th-h2-bar-w:2px;--th-h1-size:clamp(1.95rem,1.25rem + 2.65vw,3.45rem);--th-h1-weight:900;--th-h1-spacing:-0.03em;--th-h1-line:1.18;}
+@media (prefers-color-scheme: dark){:root{--bg:#0c0e13;--surface:#141821;--ink:#eef2f8;--muted:#9ba6ba;--line:#283040;--accent:#6ea0ff;--accent-ink:#92bcff;--note:#161c28;--code:#1d2433;--link:#85b0ff;--card:#141821;--card-line:#3c4860;--shadow:0 14px 36px rgba(0,0,0,.48);--th-signal:#d4ff1f;--th-on-accent:#0c0e13;}}
+.skip{color:var(--th-on-accent)}
+body{font-family:var(--th-font-body)}
+h1,h2,h3{font-family:var(--th-font-display)}
+code,.mermaid-scroll pre{font-family:var(--th-font-mono)}
+h2{margin-left:0;padding-left:0;border-left:0;border-top:2px solid var(--th-signal,var(--accent));padding-top:10px}
+@media (min-width:761px){section.summary-card h2{border-top:0;padding-top:0}}
+header.hero{text-align:left;max-width:720px;margin-left:auto;margin-right:auto}
+header.hero h1,header.hero p.lede{margin-left:0}
+h1{word-break:keep-all;overflow-wrap:anywhere;font-size:var(--th-h1-size);font-weight:var(--th-h1-weight);letter-spacing:var(--th-h1-spacing);line-height:var(--th-h1-line);}
+figure img,.mermaid-scroll,.table-scroll,.lane{border-radius:var(--th-radius)}
+section.summary-card{border-radius:var(--th-radius-card)}
+aside.note{border-radius:var(--th-radius-note)}
+code{border-radius:var(--th-radius-code)}
+</style>
+<style data-polish>
+/* ==========================================================================
+   extra_r3.css：editorial-graphite 第 3 輪定稿
+   完整取代 extra_r2.css，搭配 extra_r2.js 使用。零外部資源。
+   動態只使用 opacity 與獨立的 translate 屬性。
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  --dg-wide: 1040px;
+  --dg-gutter: 160px;
+  --dg-radius: 4px;
+  --dg-rule: #111318;
+  --dg-dot: rgba(17, 19, 24, .13);
+  --dg-sel-bg: #0029cc;
+  --dg-sel-ink: #ffffff;
+  --dg-seg: #cfd6e0;
+  --dg-control: #6b7588;
+  --dg-hi-bg: #fde4e4;  --dg-hi-ink: #970f16;
+  --dg-mid-bg: #fcecc8; --dg-mid-ink: #6d4200;
+  --dg-low-bg: #daf1e5; --dg-low-ink: #0a5236;
+  --dg-shadow: 0 1px 2px rgba(17, 19, 24, .06), 0 12px 28px -12px rgba(17, 19, 24, .18);
+  --dg-shadow-hover: 0 2px 4px rgba(17, 19, 24, .08), 0 28px 52px -18px rgba(17, 19, 24, .34);
+  --dg-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --line: #364157;
+    --card-line: #4a5872;
+    --dg-rule: #66748f;
+    --dg-dot: rgba(238, 242, 248, .11);
+    --dg-sel-bg: #6ea0ff;
+    --dg-sel-ink: #0c0e13;
+    --dg-seg: #313b4e;
+    --dg-control: #7b89a3;
+    --dg-hi-bg: #43191d;  --dg-hi-ink: #ffb9b9;
+    --dg-mid-bg: #3b2b0c; --dg-mid-ink: #ffd684;
+    --dg-low-bg: #10301f; --dg-low-ink: #94e6bc;
+    --dg-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -12px rgba(0, 0, 0, .6);
+    --dg-shadow-hover: 0 2px 4px rgba(0, 0, 0, .5), 0 30px 56px -18px rgba(0, 0, 0, .9);
+  }
+  /* 深底亮字視覺上會變粗，內文粗體降一級 */
+  #main strong { font-weight: 600; }
+}
+
+/* 2. 紙本底紋與正文節奏 ------------------------------------------------------ */
+/* 黏頂導覽 52px：錨點與鍵盤往回聚焦時都不會被蓋住；標題落點維持 76px */
+html { scroll-padding-top: 60px; }
+body {
+  position: relative;
+  font-size: 18px;
+  line-height: 1.85;
+  line-break: strict;
+  text-autospace: normal;
+}
+/* 點陣只鋪在刊頭，往下淡出，不進入正文 */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 720px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, var(--dg-dot) 1px, rgba(0, 0, 0, 0) 1.5px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0));
+  mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0));
+}
+/* 鍵盤聚焦：只用 outline，不佔用 box-shadow（導覽列以它畫作用中底線） */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.lightbox button:focus-visible { outline-color: #ffffff; }
+.lightbox button { transition: none; }
+::selection { background: var(--dg-sel-bg); color: var(--dg-sel-ink); }
+a { text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+#main > article > p { margin-bottom: 1.25em; }
+#main > article > ul > li,
+#main > article > ol > li { margin: .7em 0; }
+#main > article > ul > li::marker { color: var(--accent); }
+#main > article > ol > li::marker {
+  color: var(--accent-ink);
+  font-family: var(--dg-mono);
+  font-size: .88em;
+  font-weight: 700;
+}
+#main > article > #sec-1 + p { font-size: 1.16em; line-height: 1.8; }
+
+/* 3. 閱讀進度線與黏頂導覽 ---------------------------------------------------- */
+#dg-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--accent);
+  clip-path: inset(0 100% 0 0);
+}
+nav.toc {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+nav.toc ul { max-width: 1240px; min-height: 52px; gap: 0; }
+nav.toc li { margin: 0; flex: none; }
+nav.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 11px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+nav.toc a:hover,
+nav.toc a:focus-visible { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--dg-control); }
+nav.toc a:focus-visible { outline-offset: -4px; }
+nav.toc a.is-active { color: var(--accent-ink); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* 4. Hero ------------------------------------------------------------------- */
+header.hero {
+  max-width: var(--dg-wide);
+  padding: 88px 0 20px;
+}
+header.hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  font-size: 15px;
+  letter-spacing: .12em;
+}
+header.hero .eyebrow::before {
+  content: "";
+  width: 56px;
+  height: 6px;
+  background: var(--accent);
+}
+header.hero h1 {
+  max-width: none;
+  margin: 0 0 36px;
+  font-size: clamp(2.05rem, 1.1rem + 4vw, 4.1rem);
+  line-height: 1.16;
+  letter-spacing: -.02em;
+}
+header.hero p.lede {
+  max-width: 36em;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem);
+  line-height: 1.75;
+}
+header.hero .byline { margin: 20px 0 0; font-size: 14px; line-height: 1.7; }
+.dg-readtime {
+  justify-self: start;
+  width: fit-content;
+  margin: 12px 0 0;
+  padding: 5px 12px;
+  border: 1px solid var(--dg-control);
+  border-radius: var(--dg-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+/* 桌機：眉標、日期、閱讀時間併成一列，標題兩行，讓完整主圖收進 1440x900 首屏 */
+@media (min-width: 900px) {
+  header.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 20px;
+    padding: 24px 0 0;
+  }
+  header.hero > * { grid-column: 1 / -1; }
+  header.hero .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+  header.hero .byline { grid-column: 2; grid-row: 1; margin: 0; }
+  header.hero .dg-readtime { grid-column: 3; grid-row: 1; margin: 0; padding: 2px 10px; }
+  header.hero h1 { margin: 14px 0 12px; font-size: clamp(2.2rem, 3.6vw, 3.25rem); line-height: 1.14; }
+  header.hero p.lede { max-width: none; font-size: 17px; line-height: 1.6; }
+  #main > article > figure.hero-figure { margin-top: 18px; }
+}
+
+/* 5. 章節標題 ---------------------------------------------------------------- */
+#main h2 { font-weight: 800; letter-spacing: -.01em; }
+#main > article > h2 {
+  position: relative;
+  margin: 104px 0 24px;
+  padding: 22px 0 0;
+  border: 0;
+  border-top: 2px solid var(--dg-rule);
+  font-size: clamp(1.55rem, 1.3rem + 1vw, 2.1rem);
+  line-height: 1.36;
+  scroll-margin-top: 16px;
+}
+#main > article > h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 56px;
+  height: 6px;
+  background: var(--accent);
+}
+#main > article > h2 .dg-num { color: var(--accent-ink); }
+#main > article > h3 {
+  margin: 52px 0 14px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.5;
+  scroll-margin-top: 16px;
+}
+#main > article > h2 + h3 { margin-top: 32px; }
+code { font-size: .86em; }
+h2 code { font-weight: 700; }
+/* 桌機：章節線拉到寬版欄，數字懸掛在左側欄外 */
+@media (min-width: 1100px) {
+  #main > article > h2 {
+    margin-left: calc(var(--dg-gutter) * -1);
+    margin-right: calc(var(--dg-gutter) * -1);
+    padding-left: var(--dg-gutter);
+    padding-right: var(--dg-gutter);
+  }
+  #main > article > h2 .dg-num { position: absolute; left: 0; top: 22px; }
+}
+
+/* 6. 圖框與圖說 -------------------------------------------------------------- */
+figure { margin: 48px 0; }
+figure img {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--dg-radius);
+  background: var(--surface);
+  box-shadow: var(--dg-shadow);
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+figure img:hover { border-color: var(--dg-control); box-shadow: var(--dg-shadow-hover); }
+/* 向量圖自帶底色，去掉內距才不會因固定比例出現左右較寬的空邊 */
+figure.hero-figure img,
+figure img[src*="fig-evolution"] { padding: 0; }
+@media (prefers-color-scheme: dark) {
+  figure.hero-figure img,
+  figure img[src*="fig-evolution"] {
+    border-color: var(--card-line);
+    filter: brightness(.95) contrast(1.02);
+  }
+}
+/* 原圖僅 712px 寬，不放大以免失真；靠左與圖說對齊 */
+figure img[width="712"] { max-width: 712px; }
+figcaption {
+  max-width: none;
+  margin: 14px 0 0;
+  padding-left: 18px;
+  position: relative;
+  font-family: var(--dg-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+figcaption::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+@media (min-width: 761px) {
+  figure.hero-figure,
+  #habit-explorer {
+    --w: min(var(--dg-wide), 100vw - 56px);
+    width: var(--w);
+    max-width: none;
+    margin-left: calc(50% - var(--w) / 2);
+    margin-right: 0;
+  }
+}
+
+/* 7. 引言卡與摘要卡 ---------------------------------------------------------- */
+aside.note,
+blockquote {
+  margin: 40px 0;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 0 0 var(--dg-radius) var(--dg-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+aside.note > :last-child,
+blockquote > :last-child { margin-bottom: 0; }
+/* 刊頭圖下的製作聲明：降為附註，不與正文引言競爭 */
+.hero-figure + aside.note {
+  margin: 0 0 40px;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+section.summary-card {
+  margin: 56px 0 0;
+  padding: 30px 34px 18px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+}
+section.summary-card h2 {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 1.4rem;
+  scroll-margin-top: 40px;
+}
+section.summary-card ul { list-style: none; margin: 0; padding: 0; }
+section.summary-card li { margin: 0; padding: 16px 0; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.8; }
+
+/* 8. 表格 -------------------------------------------------------------------- */
+.table-scroll {
+  margin: 40px 0;
+  border: 0;
+  border-top: 2px solid var(--dg-rule);
+  border-bottom: 1px solid var(--dg-rule);
+  border-radius: 0;
+}
+.table-scroll table { font-size: 15.5px; line-height: 1.7; }
+.table-scroll th, .table-scroll td { padding: 16px 18px; }
+.table-scroll th { font-size: 14px; }
+.table-scroll td.k { font-variant-numeric: tabular-nums; }
+/* 第七節風險表：風險欄固定窄欄不折行，寬度留給後兩欄長文 */
+.table-scroll td[data-label="風險"] { width: 6em; font-weight: 700; white-space: nowrap; }
+.table-scroll td[data-label="先做什麼"] { font-weight: 500; }
+
+/* 9. 互動檢核器 v2（以 id 限定範圍，疊加舊樣式時仍優先） ----------------------- */
+#habit-explorer {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  padding: 32px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--dg-radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--dg-shadow);
+  line-height: 1.6;
+}
+#habit-explorer .dg-explorer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0 0 18px;
+}
+#habit-explorer .dg-explorer-title { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.45; }
+#habit-explorer .dg-explorer-score {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* 12 格進度：第 n 格對應第 n 條習慣 */
+#habit-explorer .dg-meter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 0 0 28px; }
+#habit-explorer .dg-meter span { height: 8px; background: var(--dg-seg); }
+#habit-explorer .dg-meter span.is-on { background: var(--accent); }
+#habit-explorer .dg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 0 20px;
+}
+#habit-explorer .dg-tabs,
+#habit-explorer .dg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+#habit-explorer .dg-views { display: flex; }
+#habit-explorer .dg-views button + button { margin-left: -1px; }
+#habit-explorer button {
+  appearance: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--dg-control);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+}
+#habit-explorer button:hover { border-color: var(--accent); color: var(--accent-ink); }
+#habit-explorer button:focus-visible { position: relative; z-index: 1; }
+#habit-explorer button[aria-pressed="true"],
+#habit-explorer button[aria-pressed="true"]:hover {
+  border-color: var(--dg-sel-bg);
+  background: var(--dg-sel-bg);
+  color: var(--dg-sel-ink);
+}
+
+#habit-explorer .dg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+#habit-explorer .dg-card {
+  display: grid;
+  grid-template: "num tag pill" auto "title title title" auto "note note note" auto "risk risk risk" 1fr "check check check" auto / auto 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  max-width: none;
+  margin: 0;
+  padding: 18px 18px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--dg-radius);
+  background: var(--bg);
+}
+#habit-explorer .dg-card[hidden] { display: none; }
+#habit-explorer .dg-card.is-done { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+#habit-explorer .dg-card-num {
+  grid-area: num;
+  color: var(--accent-ink);
+  font-family: var(--dg-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+#habit-explorer .dg-card-tag { grid-area: tag; color: var(--muted); font-size: 13px; line-height: 1.4; }
+#habit-explorer .dg-risk {
+  grid-area: pill;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+#habit-explorer .dg-risk.is-high { background: var(--dg-hi-bg); color: var(--dg-hi-ink); }
+#habit-explorer .dg-risk.is-mid { background: var(--dg-mid-bg); color: var(--dg-mid-ink); }
+#habit-explorer .dg-risk.is-low { background: var(--dg-low-bg); color: var(--dg-low-ink); }
+#habit-explorer .dg-card-title { grid-area: title; margin: 14px 0 8px; font-size: 1.08rem; font-weight: 800; line-height: 1.45; }
+#habit-explorer .dg-card-meta { margin: 0 0 8px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+#habit-explorer .dg-card-note { grid-area: note; color: var(--ink); }
+#habit-explorer .dg-card-risk { grid-area: risk; align-self: start; }
+#habit-explorer .dg-check-label {
+  grid-area: check;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 4px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* 自訂勾選框：框線用 --muted，對卡片底色 >= 4.5:1；勾號由 ::after 的兩條 border 畫成 */
+#habit-explorer .dg-check-label input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--muted);
+  border-radius: 3px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: none;
+}
+#habit-explorer .dg-check-label input::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -3px;
+  border: solid var(--dg-sel-ink);
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  opacity: 0;
+}
+#habit-explorer .dg-check-label:hover input { border-color: var(--accent); }
+#habit-explorer .dg-check-label input:checked { border-color: var(--dg-sel-bg); background: var(--dg-sel-bg); }
+#habit-explorer .dg-check-label input:checked::after { opacity: 1; }
+@media (forced-colors: active) {
+  #habit-explorer .dg-check-label input { appearance: auto; -webkit-appearance: auto; }
+  #habit-explorer .dg-check-label input::after { content: none; }
+  /* 高對比模式會清掉背景色與 box-shadow，選取態改用系統色與底線 */
+  #habit-explorer button[aria-pressed="true"],
+  #habit-explorer button[aria-pressed="true"]:hover {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  #habit-explorer .dg-meter span { border: 1px solid CanvasText; }
+  #habit-explorer .dg-meter span.is-on,
+  #dg-progress { forced-color-adjust: none; background: Highlight; }
+  nav.toc a.is-active { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+
+/* 精簡清單 */
+#habit-explorer .dg-grid.is-list { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+#habit-explorer .is-list .dg-card {
+  grid-template: "num title pill check" auto "num tag pill check" auto / 56px minmax(0, 1fr) auto 44px;
+  gap: 0 12px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#habit-explorer .is-list .dg-card-title { margin: 0; font-size: 1rem; }
+#habit-explorer .is-list .dg-card-meta { display: none; }
+#habit-explorer .is-list .dg-check-label { justify-content: center; min-height: 44px; margin: 0; border: 0; }
+#habit-explorer .is-list .dg-check-label span,
+#habit-explorer .dg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#habit-explorer .is-list .dg-check-label { position: relative; }
+
+/* 10. 快捷條：窄版為底部工具列，寬版移到內容欄外 ------------------------------- */
+#dg-fab {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--dg-control);
+  background: var(--surface);
+}
+#dg-fab a {
+  flex: 1 1 0;
+  max-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#dg-fab a + a { border-left: 1px solid var(--line); }
+#dg-fab a:hover { color: var(--accent-ink); box-shadow: inset 0 2px 0 var(--accent); }
+#dg-fab a:focus-visible { outline-offset: -4px; }
+@media (max-width: 1299px) {
+  html { scroll-padding-bottom: 64px; }
+  body.has-dg-fab { padding-bottom: calc(49px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 1300px) {
+  #dg-fab {
+    inset: auto 12px 24px auto;
+    width: 88px;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid var(--dg-control);
+    border-radius: var(--dg-radius);
+  }
+  #dg-fab a { flex: none; min-height: 44px; font-size: 13px; }
+  #dg-fab a + a { border-left: 0; border-top: 1px solid var(--line); }
+  #dg-fab a:hover { box-shadow: inset 2px 0 0 var(--accent); }
+}
+
+footer { margin-top: 104px; padding-top: 24px; border-top: 2px solid var(--dg-rule); line-height: 1.8; }
+
+/* 11. 手機 ------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  body { font-size: 17px; line-height: 1.82; }
+  header.hero { padding: 48px 0 8px; }
+  header.hero .eyebrow { margin-bottom: 20px; }
+  header.hero h1 { margin-bottom: 24px; line-height: 1.22; }
+  figure { margin: 36px 0; }
+  figure img { padding: 5px; }
+  figcaption { margin-top: 12px; padding-left: 16px; line-height: 1.65; }
+  /* 主圖與圖說成一組，再以較大間距接製作聲明 */
+  #main > article > figure.hero-figure { margin: 24px 0 28px; }
+  #main > article > h2 { margin-top: 76px; padding-top: 18px; }
+  aside.note, blockquote { padding: 20px; }
+  .hero-figure + aside.note { padding: 14px 0; }
+  section.summary-card { padding: 22px 20px 8px; }
+  .table-scroll tr { padding: 18px 16px; }
+  .table-scroll td { padding: 0 0 10px; overflow-wrap: anywhere; }
+  .table-scroll td:last-child { padding-bottom: 0; }
+  .table-scroll td::before { display: block; }
+  /* 風險表每列：風險面當列標題，風險等級與標籤同一行 */
+  .table-scroll td[data-label="風險面"] { padding-bottom: 4px; font-size: 17px; font-weight: 700; }
+  .table-scroll td[data-label="風險面"]::before { content: none; }
+  .table-scroll td[data-label="風險"] { width: auto; }
+  .table-scroll td[data-label="風險"]::before { display: inline; }
+  #habit-explorer { padding: 20px 16px; }
+  #habit-explorer .dg-actions { width: 100%; justify-content: space-between; }
+  #habit-explorer .is-list .dg-card { grid-template-columns: 40px minmax(0, 1fr) auto 44px; gap: 0 8px; padding: 12px 0; }
+  #habit-explorer .is-list .dg-card-num { font-size: 1.2rem; }
+}
+
+/* 12. 進場揭示：隱藏態只由 JS 加上，未執行 JS 時內容永遠可見 --------------------- */
+.dg-reveal { opacity: 0; translate: 0 14px; transition: opacity .35s ease-out, translate .35s ease-out; }
+h2.dg-reveal { translate: none; }
+.dg-reveal.is-in { opacity: 1; translate: none; }
+.dg-reveal.is-now { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-reveal { opacity: 1; translate: none; transition: none; }
+  figure img { transition: none; }
+}
+@media print {
+  /* 深色模式下列印也一律白底黑字 */
+  :root {
+    --bg: #ffffff; --surface: #ffffff; --card: #ffffff; --note: #f1f3f6; --code: #eceff4;
+    --ink: #111318; --muted: #464e5e; --line: #b9c1cd; --card-line: #6b7588;
+    --accent: #0038ff; --accent-ink: #0029cc; --link: #0029cc;
+    --dg-rule: #111318; --dg-seg: #cfd6e0; --dg-control: #6b7588;
+    --dg-sel-bg: #0029cc; --dg-sel-ink: #ffffff;
+    --dg-hi-bg: #fde4e4;  --dg-hi-ink: #970f16;
+    --dg-mid-bg: #fcecc8; --dg-mid-ink: #6d4200;
+    --dg-low-bg: #daf1e5; --dg-low-ink: #0a5236;
+    --dg-shadow: none;
+  }
+  .dg-reveal { opacity: 1 !important; translate: none !important; transition: none !important; }
+  nav.toc, #dg-progress, #dg-fab, .skip, .lightbox, body::before,
+  #habit-explorer .dg-toolbar { display: none !important; }
+  body { overflow: visible; font-size: 10.5pt; line-height: 1.7; }
+  body.has-dg-fab { padding-bottom: 0; }
+  .page { max-width: none; padding: 0; }
+  header.hero, article, footer { max-width: none; }
+  header.hero { padding-top: 0; }
+  header.hero h1 { font-size: 24pt; }
+  /* 寬版元素收回紙張內 */
+  figure.hero-figure, #habit-explorer { --w: 100%; }
+  article figure.section-figure, .table-scroll.wide { width: 100%; }
+  .table-scroll { overflow: visible; }
+  .table-scroll table { min-width: 0; font-size: 9pt; line-height: 1.55; }
+  .table-scroll th, .table-scroll td { padding: 6pt 8pt; }
+  #main > article > h2 { margin: 28pt 0 10pt; padding: 12pt 0 0; font-size: 16pt; }
+  #main > article > h2 .dg-num { position: static; }
+  figure img { max-height: 150mm; box-shadow: none; }
+  figure.hero-figure img, figure img[src*="fig-evolution"] { filter: none; }
+  #habit-explorer { padding: 12pt; }
+  #habit-explorer .dg-grid:not(.is-list) { grid-template-columns: 1fr 1fr; }
+  /* 等級、勾選與章節色條靠底色傳達，要求照樣印出 */
+  .dg-risk, .dg-meter span, .dg-check-label input, #main > article > h2::before,
+  header.hero .eyebrow::before, .table-scroll th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* 來源清單印出完整網址，紙本仍可查證 */
+  #sec-13 + ol a[target="_blank"]::after { content: "（" attr(href) "）"; font-size: 8pt; overflow-wrap: anywhere; }
+  p, li { orphans: 3; widows: 3; }
+  figure, aside.note, .dg-card, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="開場：他把工作搬離了本機終端機">開場</a></li><li><a href="#sec-2" title="先抓重點：這篇在講什麼">重點</a></li><li><a href="#sec-3" title="一、一年半演進：把 4 支公開影片排成一條線">演進軸</a></li><li><a href="#sec-4" title="二、執行環境的遷徙（#1–#2）：為什麼他不再愛開終端機？">執行環境</a></li><li><a href="#sec-5" title="三、自主與驗證（#3、#4、#5、#10）：先有 verify，才敢放手">自主驗證</a></li><li><a href="#sec-6" title="四、脈絡與治理（#7、#8、#9）：把原則寫成檔案，把審查分出風險">脈絡治理</a></li><li><a href="#sec-7" title="五、尺度與認知（#6、#11、#12）：給高層目標，試著要求更大一點">尺度認知</a></li><li><a href="#sec-8" title="六、12 習慣互動檢核器：盤點團隊現在走到哪">互動檢核</a></li><li><a href="#sec-9" title="七、資安邊界與台灣中小型團隊導入對照">資安落地</a></li><li><a href="#sec-10" title="八、各媒體、機構與評論">外部評論</a></li><li><a href="#sec-11" title="九、結論：如果只做一件事">結論</a></li><li><a href="#sec-12" title="製作說明">製作說明</a></li><li><a href="#sec-13" title="來源清單">來源</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">深度導讀</p>
+<h1>告別本機分頁之後：Boris Cherny 2026 年末的 12 個 Claude Code 習慣深度導讀</h1>
+<p class="lede">從 2025 年本機終端機教學到 2026 年 12 月 95% 使用 Projects、雲端執行——對照官方數據、4 支公開影片與資安邊界</p>
+<p class="byline">整理：2026-12-25　資料截至 2026-12-25</p>
+</header>
+<main id="main"><article>
+<figure class="hero-figure"><img src="images/hero-16x9.svg" alt="社論風格主視覺：從本機堆疊終端機視窗演進為雲端專案編排與自動驗證軌道" width="1200" height="675" loading="eager" style="--ar-d:1200/675" tabindex="0" role="button" aria-label="放大圖片：社論風格主視覺：從本機堆疊終端機視窗演進為雲端專案編排與自動驗證軌道"><figcaption>社論風格主視覺：從本機堆疊終端機視窗演進為雲端專案編排與自動驗證軌道</figcaption></figure>
+<aside class="note"><p>本導讀的分析與撰稿由 AI 模型完成，不是人類分析，也沒有經過人工逐句校稿。完整逐字中譯請見<a href="translation-zh.html">全文繁中譯本</a>。</p></aside>
+<h2 id="sec-1">開場：他把工作搬離了本機終端機</h2>
+<p>2026 年 12 月 23 日（UTC 19:36，台灣時間 12 月 24 日凌晨 03:36），Anthropic 旗下 Claude Code 創作者 <strong>Boris Cherny</strong> 在 <a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">X 發了一串 13 則的長文</a>。他在開場寫道，現在的用法和一年前不同。截至 12 月 25 日，主貼文已累積約 999 萬次瀏覽與超過 7.3 萬個讚。</p>
+<p>如果你對 Claude Code 的印象還停在「開 5 個終端機分頁、切來切去盯進度、每次跑指令手動按 yes」，這串貼文最值得看的變化，在於<strong>他幾乎把日常工作搬離了本機終端機</strong>。</p>
+<aside class="note"><p>重點（本文推論）：Boris 在開場、#6、#10、#12 都提到模型進步；但對照整串內容，多數習慣其實落在執行環境（<code>Harness</code>）、脈絡供給（<code>Context</code>）與可重複的驗證迴圈，模型只是其中一環。</p></aside>
+<p>讀這篇導讀前先記住一個前提：Boris 是工具創作者本人，也在內部自報「近 100% 程式碼由 Claude 撰寫」（單方自報，無外部稽核）的團隊工作。本文把他的 12 個習慣對照 Anthropic 公開文章、4 支公開影片與資安社群的反方意見，幫你分辨哪些做法<strong>明天就能試</strong>、哪些<strong>需要先架控制點</strong>。</p>
+<section class="summary-card" aria-labelledby="sec-2">
+<h2 id="sec-2">先抓重點：這篇在講什麼</h2>
+<ul><li><strong>一年半的位移</strong>：從 2025 年 5 月本機 CLI 教學，到 2026 年 1 月多開 5 個本機 checkout；到了 2026 年 12 月，<strong>95% 的工作在 Projects、5% 在 Slack Tag；除少數本機任務外，都在雲端執行</strong>。</li><li><strong>核心前提是第 4 條（<code>verify</code>）</strong>：本文推論，排程維護（<code>#5</code>）、自動化 Code Review（<code>#9</code>）、效能最佳化（<code>#10</code>）與派大任務（<code>#12</code>），都得先建立可執行的端對端驗證。</li><li><strong>Auto Mode 的官方數據</strong>：Anthropic 自報評估顯示，手動權限提示有 97% 會被直接放行，可能反映審批疲勞；導入 Auto Mode 後，受標記高風險 session 的非預期傷害比例較低。但資安社群提醒，它屬機率性控制，<strong>不是安全邊界</strong>。</li><li><strong>「大多由 Claude 核准」有條件</strong>：官方工程文章寫明，低風險變更在自動檢查通過後可<strong>免真人核准</strong>，但 Agent 的核准永遠不算人類核准，CI workflow 與敏感路徑仍強制要真人點頭。</li></ul>
+</section>
+<h2 id="sec-3">一、一年半演進：把 4 支公開影片排成一條線</h2>
+<p>很多轉述文章把這 12 條當成突然冒出的新招，其實把 Boris 的 4 支公開影片和 2026 年 1 月的舊串文排開，脈絡非常清楚：</p>
+<figure class="section-figure"><picture><source media="(max-width: 640px)" srcset="images/fig-evolution-zh-mobile.svg"><img src="images/fig-evolution-zh.svg" alt="Claude Code 工作流一年半演進軸：2025 年 5 月至 2026 年 12 月" width="1200" height="500" loading="lazy" style="--ar-d:1200/500;--ar-m:720/1160" tabindex="0" role="button" aria-label="放大圖片：Claude Code 工作流一年半演進軸：2025 年 5 月至 2026 年 12 月"></picture><figcaption>Claude Code 工作流一年半演進軸：2025 年 5 月至 2026 年 12 月</figcaption></figure>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">時間</th><th scope="col">公開來源</th><th scope="col">當時的工作重心</th><th scope="col">對照 2026 年末的變化</th></tr></thead><tbody><tr><td class="k" data-label="時間"><strong>2025-05</strong></td><td data-label="公開來源"><a href="https://www.youtube.com/watch?v=6eBSHbLKuN0" target="_blank" rel="noopener noreferrer">Mastering Claude Code in 30 minutes</a>（Anthropic，約 200 萬觀看）</td><td data-label="當時的工作重心">聚焦本機 CLI 快捷鍵、指令與單人操作</td><td data-label="對照 2026 年末的變化">如今已很少直接開 CLI</td></tr><tr><td class="k" data-label="時間"><strong>2026-01</strong></td><td data-label="公開來源"><a href="https://howborisusesclaudecode.com/" target="_blank" rel="noopener noreferrer">2026-01-02 串文（howborisusesclaudecode 整理）</a></td><td data-label="當時的工作重心">開 5 個終端機分頁＋5 份本地 git checkout、5–10 個 web/mobile session、共用 <code>CLAUDE.md</code></td><td data-label="對照 2026 年末的變化">捨棄手動切分頁與本地 worktree 清理</td></tr><tr><td class="k" data-label="時間"><strong>2026-05</strong></td><td data-label="公開來源"><a href="https://www.youtube.com/watch?v=SlGRN8jh2RI" target="_blank" rel="noopener noreferrer">Why Coding Is Solved, and What Comes Next</a>（Sequoia，約 50.5 萬觀看）與 <a href="https://www.youtube.com/watch?v=GMIWm5y90xA" target="_blank" rel="noopener noreferrer">Code with Claude 2026 Keynote</a>（約 27.1 萬觀看）</td><td data-label="當時的工作重心">談未親手寫程式、手機發 PR、loops 與通才團隊</td><td data-label="對照 2026 年末的變化">轉為桌面版 Projects 與常駐 Routines</td></tr><tr><td class="k" data-label="時間"><strong>2026-06</strong></td><td data-label="公開來源"><a href="https://www.youtube.com/watch?v=Hth_tLaC2j8" target="_blank" rel="noopener noreferrer">Reflecting on a year of Claude Code</a>（與 Cat Wu 對談，約 6.7 萬觀看）</td><td data-label="當時的工作重心">回顧 verification、routines、Auto Mode 紅隊測試、context minimalism</td><td data-label="對照 2026 年末的變化">脈絡進一步精簡為原則檔與威脅模型</td></tr><tr><td class="k" data-label="時間"><strong>2026-12</strong></td><td data-label="公開來源"><a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank" rel="noopener noreferrer">We are entering the software singularity（12/21，單方自報）</a>＋<a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">12/23 X 串文</a></td><td data-label="當時的工作重心">95% 使用 Projects、雲端執行、Auto Mode、自動化 review 與 PR 核准</td><td data-label="對照 2026 年末的變化">開發瓶頸轉為想清楚要做什麼與設定邊界</td></tr></tbody></table></div>
+<p>補充時間點：Anthropic 的《Mastering Claude Code in 30 minutes》上傳於 <strong>2025 年 5 月 22 日</strong>，不是 2026 年的新影片。放回正確年份，更能看出這一年半工具與工作方式變了多少。</p>
+<h2 id="sec-4">二、執行環境的遷徙（#1–#2）：為什麼他不再愛開終端機？</h2>
+<h3>#1｜95% 在 Projects，5% 在 Slack Tag</h3>
+<p>過去開一堆終端機分頁、維護好幾份同一個 repo 的 checkout，Boris 說這樣會打散注意力，時間都花在切分頁，沒在做事。</p>
+<p>現在他改在 Claude 桌面版的 <strong>Projects</strong> 同時跑幾個大任務（截圖範例為「build a local egress proxy」），讓主 Claude 自己調度子代理（subagents）分工，只在需要幫忙時浮上來找人。</p>
+<figure class="section-figure"><img src="images/orig-tip1-projects.jpg" alt="Claude Desktop 中 CC Sandboxing 專案截圖：左側整理夜間多組 PR，右側任務狀態顯示 Waiting on you" width="2000" height="1287" loading="lazy" style="--ar-d:2000/1287" tabindex="0" role="button" aria-label="放大圖片：Claude Desktop 中 CC Sandboxing 專案截圖：左側整理夜間多組 PR，右側任務狀態顯示 Waiting on you"><figcaption>Claude Desktop 中 CC Sandboxing 專案截圖：左側整理夜間多組 PR，右側任務狀態顯示 Waiting on you</figcaption></figure>
+<p>截圖裡的細節很值得看：畫面上的模型標示為 <code>Opus 5.6</code>，專案名稱正是 <strong>CC Sandboxing</strong>；左側列出前一夜完成的 7 大類變更（客戶 sandbox 與 proxy 修復、Linux filter、CLI、Desktop/Web、Mobile、Cloud server 等數十筆 PR），右側 <code>Tasks (9+)</code> 卻亮著黃色標籤 <strong><code>Waiting on you</code></strong>。即使在創作者自己的流程裡，人類仍留在放行與決策關卡上。</p>
+<p>剩下的 5%，他在 Slack 裡直接 Tag Claude。至於 CLI，他說自己不太用了，但補充「很多同事還是偏好終端機，沒有一套適合所有人的方法」。</p>
+<h3>#2｜除了本機任務，其他都搬上雲端</h3>
+<p>兩年前 Claude Code 跑在本機很驚豔，但並行度拉高後痛點浮現：筆電得一直開著、要清理舊的 <code>git worktree</code>、同時跑太多個 <code>tsc</code>（TypeScript 編譯檢查）會讓筆電當機。</p>
+<figure class="section-figure"><img src="images/orig-tip2-cloud.webp" alt="Claude 介面的 Runs on 下拉選單：Cloud 已勾選，另有 Local 與 Other machines 選項" width="712" height="424" loading="lazy" style="--ar-d:712/424" tabindex="0" role="button" aria-label="放大圖片：Claude 介面的 Runs on 下拉選單：Cloud 已勾選，另有 Local 與 Other machines 選項"><figcaption>Claude 介面的 Runs on 下拉選單：Cloud 已勾選，另有 Local 與 Other machines 選項</figcaption></figure>
+<p>大約半年前，他把工作全搬到雲端執行，讓任務能無人值守地跑數小時、數天甚至數週。現在只有真正綁定本機的任務（排查 Wi-Fi 變慢、清硬碟），他才開 local session。</p>
+<h2 id="sec-5">三、自主與驗證（#3、#4、#5、#10）：先有 <code>verify</code>，才敢放手</h2>
+<h3>#3｜全程開啟 Auto Mode：降低「審批疲勞」</h3>
+<p>如果每次跑指令都要按 yes，人很容易麻痺。Boris 推薦全面開啟 <strong>Auto Mode</strong>——用第二個 Claude 當分類器，決定工具呼叫該不該放行。</p>
+<p>他在串文附上 <a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code" target="_blank" rel="noopener noreferrer">Anthropic 官方文章</a>。文章內文宣布 2026 年 8 月 14 日起，Pro、Max 與 Team 方案的新工作階段將預設啟用 Auto Mode；標題及使用說明另列 Ultra，並宣布 Pro、Max、Ultra、Team 免收分類器的額外 token 費用（Boris 則在貼文中稱所有方案都免費內建）。實際預設行為與計費仍須視版本、部署環境與組織設定確認。</p>
+<p>以下為 <strong>Anthropic 公布的自家產品評估結果</strong>：</p>
+<ul><li><strong>人工審批行為</strong>：使用者核准了 <strong>97%</strong> 的個別權限提示（拒絕率 3%），但在審核 Claude 提出的計畫時，拒絕率達 <strong>39%</strong>。這<strong>可能反映審批疲勞</strong>。</li><li><strong>權限設定</strong>：截至 2026 年 6 月，<strong>49.5%</strong> 的活躍 CLI 使用者曾自行設定 Bash 允許規則。以全體活躍 CLI 使用者計算，<strong>5%</strong> 直接允許任何 shell 指令，另有 <strong>43%</strong> 設定實務上同樣寬鬆的直譯器規則。</li><li><strong>受控實驗</strong>：Anthropic 招募 <strong>1,053 名有酬測試者</strong>，在模擬環境放入危險指令提示。人工審查攔下 <strong>13.6%</strong>，Auto Mode 對相同案例攔下 <strong>89%</strong>。</li><li><strong>真實使用觀察</strong>：2026 年 5 至 6 月，在同意資料分析、且已被安全管線標記的工作階段中，經模型重新評估，人工核准組有 <strong>6.3%</strong> 出現使用者未明確要求、嚴重度達 7 分以上的傷害行為，Auto Mode 組為 <strong>2.4%</strong>。官方未公開兩組樣本數，結果不能直接外推至所有工作階段。</li><li><strong>PR 產出</strong>：Anthropic 另稱，Team 與 Enterprise 採用者中的 Auto Mode 使用者交付的 PR 約多 <strong>25%</strong>，但未公開完整比較基準與觀察期間。</li><li><strong>人工介入</strong>：一般互動模式下（見官方<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">權限模式文件</a>），分類器連續阻擋 <strong>3 次</strong>，或同一工作階段累計阻擋 <strong>20 次</strong>時，Claude Code 會暫停自動判斷，重新要求人工確認。</li></ul>
+<h3>#4｜給 Claude 一套檢查自己成果的方法（<code>verify</code>）</h3>
+<aside class="note"><p>重點：Boris 寫道，這<strong>可能是</strong>跟一年前一樣關鍵的一招。本文觀點認為，它也是最推薦所有團隊第一個落地的習慣。</p></aside>
+<p>不管是桌面版內建的 iOS 模擬器、Chrome 擴充功能，或是啟動 Docker 容器，關鍵是讓 AI 能做端對端（end-to-end）自我驗證。Boris 的做法是在各子目錄的 <code>.claude/skills/</code> 底下放 <code>verify</code> 技能檔，需要時也能巢狀配置。</p>
+<figure class="section-figure"><img src="images/orig-tip4-verify.jpg" alt="apps/cli/.claude/skills/verify/SKILL.md 實例截圖：包含建置、極端輸入測試與回報結果三個步驟" width="1852" height="1210" loading="lazy" style="--ar-d:1852/1210" tabindex="0" role="button" aria-label="放大圖片：apps/cli/.claude/skills/verify/SKILL.md 實例截圖：包含建置、極端輸入測試與回報結果三個步驟"><figcaption>apps/cli/.claude/skills/verify/SKILL.md 實例截圖：包含建置、極端輸入測試與回報結果三個步驟</figcaption></figure>
+<p>這份規則很短，但寫明了要怎麼弄壞 CLI：先 <code>bun run build</code>，再跑工作流測極端輸入、按 Escape 中斷、連跑兩次、<code>--resume</code>、<code>-p</code>、關掉 feature flag，最後回報「跑了什麼、看到什麼、起不來就把錯誤印出來」。</p>
+<h3>#5｜用 Routines 接手每週維護債</h3>
+<p>清理 dead code、每週 fuzz 測試找當機、把已上線實驗分支 inline 整理掉、修 flaky tests、瘦身 bundle、同步文件，Boris 現在都交給排程 <strong>Routines</strong>。</p>
+<p>Routine 開出的 PR 要有人接。導入前最好先指定負責人，再設每週上限，避免技術債只是換成待審 PR 積壓。</p>
+<h3>#10｜交辦量化效能最佳化</h3>
+<p>從 <code>Opus 4.8</code> 開始，Boris 覺得 Claude 很擅長最佳化（Boris 原文）。做法是<strong>給量化目標並綁定 #4 的量測迴圈</strong>，例如：「把第 90 百分位（P90）的 CI 時間壓到 5 分鐘內，每週微調」、「點下藍色按鈕後頁面 500ms 內載入，持續迭代測試直到達標」。</p>
+<h2 id="sec-6">四、脈絡與治理（#7、#8、#9）：把原則寫成檔案，把審查分出風險</h2>
+<h3>#7｜常駐 MCP，補齊它看不到的資訊</h3>
+<p>每次 Claude 做錯判斷，Boris 會問自己：「它需要什麼脈絡才能做得更好？」因此他在每個 session 常駐接上 GitHub、Datadog、Slack、BigQuery、Google Docs 等 MCP（Model Context Protocol）。</p>
+<p>注意：原文只說在每個 session 都能存取，<strong>沒有說明各連接器的讀寫權限範圍</strong>。導入時不要直接給全權限；生產資料庫與通訊軟體應預設唯讀、依任務啟用。</p>
+<h3>#8｜把原則與威脅模型寫進 repo（實驗中）</h3>
+<p>Boris 開始在 repo 裡維護三份文件：<code>docs/PRODUCT.md</code>、<code>docs/DESIGN.md</code>、<code>docs/SECURITY.md</code>。原文用詞是 <code>started experimenting</code>（剛開始實驗），不宜當成已經驗證數年的鐵律。</p>
+<p>他看重威脅模型（threat model），因為沒寫清楚時，Claude 可能預設最壞情況而變得<strong>過度保守（overly conservative）</strong>。本文推論，正因為這份文件會左右模型判斷的鬆緊，寫過時或寫太寬可能使模型低估部分風險，所以本身必須有人審查。</p>
+<h3>#9｜低風險可免真人核准，敏感路徑不行</h3>
+<p>串文裡最容易被誤解的一句，是 Boris 說 Anthropic 大部分的 code review、stewarding（修測試、修建構、解留言）與 PR 核准都由 Claude 完成。對照他附上的 <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener noreferrer">《How the Claude Code team does code review》</a>（Addy Osmani 等，發表於 <strong>2026-10-15</strong>，統計數據截至 9 月；該文說明的是 <strong>Claude Code 團隊</strong>的做法，無法單獨證明 Anthropic 全公司所有專案都採相同規則）：</p>
+<ul><li><strong>量級壓力（Anthropic 自報）</strong>：monorepo 每日落地變更從 5 月約 <strong>2,500 筆</strong>增至 9 月逾 <strong>30,000 筆</strong>；Claude Code 從 6 月到 9 月合併的 PR 翻倍以上，需要 revert 的 PR 比例相對下降逾 <strong>40%</strong>。</li><li><strong>三輪上限</strong>：完成 <strong>3 輪</strong> AI 審查後，審查代理會請作者退一步重新檢視解法，避免修正與複審無限循環。</li><li><strong>風險分級核准</strong>：<strong>低風險</strong>（限白名單信任作者、檢查通過且非敏感路徑）可 <strong>0 名真人核准</strong>；<strong>中風險</strong>需 <strong>1 名人類</strong>；<strong>高風險</strong>需 <strong>2 名人類</strong>。<strong>Agent 的核准永遠不算人類核准</strong>，任何 <strong>CI workflow 檔與敏感路徑強制需要真人</strong>。下 prompt 的人要對 Agent 產出的 PR 負責，並計入必要 reviewer 之一。</li><li><strong>還沒完成的控制點</strong>：該文發布時，當 revert 或事故指標惡化能自動收緊核准門檻的 <strong>circuit breaker（熔斷機制）尚未建立</strong>。</li></ul>
+<h2 id="sec-7">五、尺度與認知（#6、#11、#12）：給高層目標，試著要求更大一點</h2>
+<ul><li><strong>#6｜給高層目標，別寫死步驟</strong>：與其規定「掃描 <code>tests/unit/</code> 各跑 5 次 → 記進 <code>results.txt</code> → 開新 agent → 等我確認」，不如直接說「用 CI 數據找出所有 flaky tests 的根因並修好，查徹底一點，每週跑一次」。前提是你能說清楚完成條件。</li><li><strong>#11｜要求解說影片與互動 Artifacts</strong>：接觸陌生 codebase 或複雜系統時，叫 Claude 生互動圖表或解說影片，像和人一起站在白板前討論，再接著追問設計取捨。</li><li><strong>#12｜試著要求「以為太難」的大版本</strong>：很多人還停在 Opus 4 的習慣，只叫 AI 修單一測試。Boris 建議改要求大一點的版本——例如修好全部測試並維持全綠、盯著回饋佇列修完並驗證每個 bug、甚至設計並蓋出整個系統。原文同時留了兩個但書：<strong>關鍵架構決策要讓人參與把關</strong>；<strong>如果現在做不到，過一兩個月再試一次</strong>。</li></ul>
+<h2 id="sec-8">六、12 習慣互動檢核器：盤點團隊現在走到哪</h2>
+<p>用下面的篩選器依類別檢視 12 個習慣、層級與風險，勾選進度只會保存在你的瀏覽器本機：</p>
+<h2 id="sec-9">七、資安邊界與台灣中小型團隊導入對照</h2>
+<p>把這 12 條串在一起看，以下為<strong>本文假設的複合風險情境</strong>（非已發生事故）：低信任內容（Slack、外部 Issue、log、文件）混入間接提示詞注入 → Auto Mode 誤放行 → 雲端 session 動用憑證或可寫入 MCP → 自動 review 沒攔住就合併。</p>
+<h3>五個關鍵風險面與優先控制點（本文風險評估）</h3>
+<div class="table-scroll wide" tabindex="0" role="region" aria-label="表格（可左右捲動）"><table><thead><tr><th scope="col">風險面</th><th scope="col">風險</th><th scope="col">會出什麼事</th><th scope="col">先做什麼</th></tr></thead><tbody><tr><td data-label="風險面"><strong>Auto Mode</strong></td><td class="nw" data-label="風險">高</td><td data-label="會出什麼事">間接提示詞注入誘導看似合理的指令，或永久允許規則逐步擴權。</td><td data-label="先做什麼">集中記錄放行與阻擋；高影響操作改用確定性規則與沙箱隔離，明訂不可自動化的清單。</td></tr><tr><td class="k" data-label="風險面"><strong>雲端執行</strong></td><td class="nw" data-label="風險">中</td><td data-label="會出什麼事">長時間 session 憑證遭濫用、惡意相依套件或異常外連。</td><td data-label="先做什麼">改用短效最小權限憑證、egress allowlist、一次性環境並與 production 隔離。</td></tr><tr><td class="k" data-label="風險面"><strong>MCP 連接器</strong></td><td class="nw" data-label="風險">高</td><td data-label="會出什麼事">低信任來源觸發讀取敏感資料，再經可寫入工具外流。</td><td data-label="先做什麼">預設唯讀、依任務啟用、讀寫身分分離，定期複查權限清冊。</td></tr><tr><td data-label="風險面"><strong>自動 Review／核准</strong></td><td class="nw" data-label="風險">高</td><td data-label="會出什麼事">PR 內容誘導 reviewer 放水，或偷改 CI 取得權限。</td><td data-label="先做什麼">主分支保護、secret scanning、CI 檔與敏感路徑強制真人核准，並練熟回滾。</td></tr><tr><td data-label="風險面"><strong><code>docs/SECURITY.md</code></strong></td><td class="nw" data-label="風險">中</td><td data-label="會出什麼事">文件過時或寫太寬讓 AI 放寬判斷，或詳細弱點變攻擊者情報。</td><td data-label="先做什麼">指定真人 owner 定期複審；關鍵規則改用自動化測試或 policy 強制，未修補弱點另存。</td></tr></tbody></table></div>
+<h3>台灣 2–15 人中小型團隊導入順序（本文建議）</h3>
+<ol class="takeaways"><li><strong>先打底</strong>：落地「端對端驗證（<code>#4</code>）」、「高層目標（<code>#6</code>）」、「原則文件（<code>#8</code>）」，把資深成員腦中的踩雷規則寫成短檔。</li><li><strong>開輔助</strong>：隔離環境試用「Auto Mode（<code>#3</code>）」、「自動 Review（<code>#9</code> 暫不開放自動核准）」與「解說 Artifacts（<code>#11</code>）」。小團隊職責分離弱，保留真人核准。</li><li><strong>上排程</strong>：一次開一項「Routines（<code>#5</code>）」，「MCP（<code>#7</code>）」先唯讀，綁定負責人與用量上限再談「效能最佳化（<code>#10</code>）」。接案團隊先確認合約是否允許客戶程式碼交給外部 AI。</li><li><strong>再放手</strong>：確認回滾與稽核紀錄到位，再擴大到「Projects 並行（<code>#1</code>）」、「雲端長跑（<code>#2</code>）」與「系統級大任務（<code>#12</code>）」。涉及個資時另須檢視個資法委外監督與跨境傳輸義務。</li></ol>
+<h2 id="sec-10">八、各媒體、機構與評論</h2>
+<h3>繁中媒體如何解讀這次工作流轉變</h3>
+<ul><li><strong>直接回應 12/23 串文｜<a href="https://www.inside.com.tw/article/43247-claude-code-boris-cherny-12-habits-projects-cloud-auto-mode-verify-routines" target="_blank" rel="noopener noreferrer">INSIDE（2026-12-24）</a></strong>：《Claude Code 創造者 Boris Cherny 公開最新用法，95% 的工作改在 Projects 進行、整天跑在雲端》，整理 12 項習慣並指出開發者更需要定義清楚完成條件與驗證方式。</li><li><strong>直接回應 12/23 串文｜<a href="https://ai.ltn.com.tw/article/breakingnews/5683313" target="_blank" rel="noopener noreferrer">自由時報 AI 頻道（2026-12-25）</a></strong>：《Claude Code之父公開12招工作術！95％工作交給Projects，AI在雲端連跑數週》，聚焦 Projects、Slack Tag 與長時間雲端執行。</li><li><strong>報導 12/21 部落格（另一篇文章，分開引用）</strong>：<a href="https://www.bnext.com.tw/article/93610/boris-cherny-software-singularity" target="_blank" rel="noopener noreferrer">數位時代 bnext（2026-12-22）</a>、<a href="https://technews.tw/2026/12/23/entering-the-software-singularity/" target="_blank" rel="noopener noreferrer">科技新報 TechNews（2026-12-23）</a> 與 <a href="https://abmedia.io/claude-code-boris-cherny-software-singularity" target="_blank" rel="noopener noreferrer">鏈新聞 ABMedia（2026-12）</a> 均報導〈We are entering the software singularity〉——宣告軟體奇點已至、團隊以目標取代長期產品藍圖。</li></ul>
+<h3>資安社群的平行對照</h3>
+<ul><li><strong>Hacker News 討論（平行對照）</strong>：在 <a href="https://news.ycombinator.com/item?id=49239021" target="_blank" rel="noopener noreferrer">Auto mode is now the default in Claude Code</a> 與 <a href="https://news.ycombinator.com/item?id=49220827" target="_blank" rel="noopener noreferrer">相關討論串</a> 中，部分留言者認為反覆要求人工確認容易流於形式，但也有開發者質疑非決定性模型能否可靠攔截錯誤操作，主張保留沙箱隔離與權限控制。</li><li><strong>間接提示詞注入小樣本測試（平行對照）</strong>：2026 年 8 月 26 日，資安研究員 Johann Rehberger 在 <a href="https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/" target="_blank" rel="noopener noreferrer">Embrace The Red</a> 公開《Breaking Claude Code Opus 5 Auto Mode》，展示特定情境下的間接提示詞注入概念驗證，<a href="https://cybernews.com/security/claude-code-auto-mode-malware-vulnerability/" target="_blank" rel="noopener noreferrer">Cybernews</a> 隨後跟進報導。該測試對象為當時的 Opus 5，<strong>無法直接推論 Opus 5.6 的現況</strong>。</li></ul>
+<aside class="note"><p>檢索缺口：截至 2026-12-25，上述國際資安討論尚未確認有直接回應 Boris 12 月 23 日串文的專文；也未取得台灣中小型團隊長時間雲端執行成本的本土實測資料。<code>borischerny.com</code> 所稱的「10–100 倍產出」與內部「近 100% 由 Claude 撰寫」均為單方自報。</p></aside>
+<h2 id="sec-11">九、結論：如果只做一件事</h2>
+<p>這週先挑一個 repo，寫一份 <code>verify</code>：怎麼啟動、怎麼弄壞它、怎麼回報。</p>
+<p>它能穩定抓到錯，再開排程。</p>
+<p>回滾練過了，再談自動核准。</p>
+<h2 id="sec-12">製作說明</h2>
+<p>本導讀由 AI 模型完成，不是人類分析，未經人工逐句校稿：Gemini 統籌、抓取原文與建置網頁，Claude Opus 負責風格決策、分析備忘與編輯審查，Codex 負責外部查證與第二輪事實總編輯覆核。4 支 YouTube 影片僅核對標題、上傳日、觀看數、簡介與章節時間軸，未做全片逐字聽音校對。完整譯文見<a href="translation-zh.html">全文繁中譯本</a>，原文出處見 <a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">Boris Cherny X 串文</a>。</p>
+<h2 id="sec-13">來源清單</h2>
+<ol class="takeaways"><li>Boris Cherny，<a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">X 串文：This is how I use Claude Code today（主貼文 <code>2135821781680509089</code>，共 13 則）</a>，2026-12-23（UTC）。</li><li>Anthropic，<a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code" target="_blank" rel="noopener noreferrer">Auto mode is now the default in Claude Code for Pro, Max, Ultra, and Team plans</a>，2026-08（內文載明 8/14 起 Pro/Max/Team 預設啟用，標題另列 Ultra）。</li><li>Anthropic，<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">Permission modes（官方文件）</a>。</li><li>Addy Osmani、Morgan Westlee Lunt、Qing Wang，<a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener noreferrer">How the Claude Code team does code review</a>，2026-10-15（數據統計至 2026-09）。</li><li>Anthropic YouTube，<a href="https://www.youtube.com/watch?v=6eBSHbLKuN0" target="_blank" rel="noopener noreferrer">Mastering Claude Code in 30 minutes</a>，2025-05-22。</li><li>Sequoia Capital YouTube，<a href="https://www.youtube.com/watch?v=SlGRN8jh2RI" target="_blank" rel="noopener noreferrer">Anthropic&#x27;s Boris Cherny: Why Coding Is Solved, and What Comes Next</a>，2026-05-04。</li><li>Claude YouTube，<a href="https://www.youtube.com/watch?v=GMIWm5y90xA" target="_blank" rel="noopener noreferrer">Code with Claude 2026: Opening Keynote</a>，2026-05-06。</li><li>Claude YouTube，<a href="https://www.youtube.com/watch?v=Hth_tLaC2j8" target="_blank" rel="noopener noreferrer">Reflecting on a year of Claude Code</a>，2026-06-08。</li><li>Boris Cherny，<a href="https://borischerny.com/ai/2026/12/21/software-singularity.html" target="_blank" rel="noopener noreferrer">We are entering the software singularity</a>，2026-12-21。</li><li><a href="https://howborisusesclaudecode.com/" target="_blank" rel="noopener noreferrer">How Boris Uses Claude Code（2026-01-02 基線整理，二手網站）</a>，2026-01-02。</li><li>Johann Rehberger，<a href="https://embracethered.com/blog/posts/2026/breaking-claude-code-opus-5-and-automode/" target="_blank" rel="noopener noreferrer">Breaking Claude Code Opus 5 Auto Mode</a>，2026-08-26；<a href="https://cybernews.com/security/claude-code-auto-mode-malware-vulnerability/" target="_blank" rel="noopener noreferrer">Cybernews 報導</a>。</li><li>繁中媒體報導：<a href="https://www.inside.com.tw/article/43247-claude-code-boris-cherny-12-habits-projects-cloud-auto-mode-verify-routines" target="_blank" rel="noopener noreferrer">INSIDE</a>（12/24）、<a href="https://ai.ltn.com.tw/article/breakingnews/5683313" target="_blank" rel="noopener noreferrer">自由時報 AI 頻道</a>（12/25）、<a href="https://www.bnext.com.tw/article/93610/boris-cherny-software-singularity" target="_blank" rel="noopener noreferrer">數位時代</a>（12/22）、<a href="https://technews.tw/2026/12/23/entering-the-software-singularity/" target="_blank" rel="noopener noreferrer">科技新報</a>（12/23）、<a href="https://abmedia.io/claude-code-boris-cherny-software-singularity" target="_blank" rel="noopener noreferrer">鏈新聞 ABMedia</a>（2026-12）。</li></ol>
+</article></main>
+<footer>
+<p>本頁為對 Boris Cherny（@bcherny）2026-12-23 X 串文與相關公開演講的非官方深度導讀，原文版權屬原作者。本導讀的研究、翻譯、撰稿、查證與圖表由 AI 模型協作完成，並非人類分析，未經人工逐句校稿（分工見文末〈製作說明〉）。資料截至 2026-12-25。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+<script data-polish>
+/* extra_r2.js：完整取代 extra.js 或 extra_r1.js，也可在 extra.js 後執行。純原生、無外部請求。 */
+(function () {
+  "use strict";
+
+  var HABITS = [
+    { n: 1, cat: "exec", label: "執行環境", title: "95% 在 Projects，5% 在 Slack Tag", layer: "Harness", note: "放棄本機狂開終端機分頁，改以專案交辦大任務並調度子代理。", risk: "低（屬介面與編排遷移）" },
+    { n: 2, cat: "exec", label: "執行環境", title: "全部工作移上雲端執行", layer: "Harness", note: "解決筆電待機、worktree 清理與並行 tsc 崩潰。", risk: "中（需評估原始碼出境與雲端鎖定）" },
+    { n: 3, cat: "auto", label: "自主與驗證", title: "全程開啟 Auto Mode", layer: "Harness", note: "用第二個 Claude 取代人工狂按 yes；連續擋 3 次或累計 20 次退回人工。", risk: "高（須搭配沙箱，防間接提示詞注入）" },
+    { n: 4, cat: "auto", label: "自主與驗證", title: "提供 verify 技能讓它自我驗證", layer: "驗證迴圈", note: "最歷久彌新的習慣：在 .claude/skills/ 寫端對端驗證與邊界測試。", risk: "低（大幅提升可靠度）" },
+    { n: 5, cat: "auto", label: "自主與驗證", title: "大量使用 Routines 排程維護", layer: "驗證迴圈", note: "每週自動清 dead code、fuzz 測當機、修 flaky test、優化 CI。", risk: "中（需設 PR 門檻與回滾機制）" },
+    { n: 6, cat: "scale", label: "尺度與認知", title: "只說要什麼，不過度規定步驟", layer: "Context", note: "別再寫死 5 步微管理清單；改成對同事說話的高層目標。", risk: "低（若目標模糊需補原則檔）" },
+    { n: 7, cat: "ctx", label: "脈絡與治理", title: "接上工作工具與 MCP", layer: "Context", note: "常駐 GitHub、Datadog、Slack、BigQuery、Google Docs。", risk: "高（最小權限與機敏資料隔離關鍵）" },
+    { n: 8, cat: "ctx", label: "脈絡與治理", title: "把產品／設計／威脅模型寫進 repo", layer: "Context", note: "維護 docs/PRODUCT.md、DESIGN.md、SECURITY.md。", risk: "低（反而能防止模型過度保守或猜錯）" },
+    { n: 9, cat: "ctx", label: "脈絡與治理", title: "自動化 Code Review 與 PR 核准", layer: "驗證迴圈", note: "多代理審查＋stewarding 修建構；人只守高風險與架構問題。", risk: "高（團隊責任歸屬與回滾速度是前提）" },
+    { n: 10, cat: "auto", label: "自主與驗證", title: "交辦端對端效能最佳化", layer: "驗證迴圈", note: "從 Opus 4.8 起顯著變強；例：把 CI P90 壓進 5 分鐘。", risk: "低（需綁定 #4 的量化指標與驗證）" },
+    { n: 11, cat: "scale", label: "尺度與認知", title: "要求產出解說影片與互動 Artifacts", layer: "Context", note: "進入陌生 repo 或設計評審時，像和資深架構師白板討論。", risk: "低（注意避免把示意圖當規格真相）" },
+    { n: 12, cat: "scale", label: "尺度與認知", title: "刻意派「覺得太難」的大任務", layer: "Model", note: "別停在 Opus 4 的習慣；以 Opus 5.6 規模委派全套測試或系統。", risk: "中（失敗要能及早收斂，勿盲目放權）" }
+  ];
+
+  var TABS = [
+    { id: "all", text: "全部 12 項" },
+    { id: "exec", text: "執行環境 (2)" },
+    { id: "auto", text: "自主與驗證 (4)" },
+    { id: "ctx", text: "脈絡與治理 (3)" },
+    { id: "scale", text: "尺度與認知 (3)" }
+  ];
+
+  var RISK = {
+    "高": { cls: "is-high", text: "高風險" },
+    "中": { cls: "is-mid", text: "中風險" },
+    "低": { cls: "is-low", text: "低風險" }
+  };
+
+  var STORE_KEY = "bcherny_2026_habits_checked"; // 沿用舊版 key，讀者既有勾選不會遺失
+  var VIEW_KEY = "bcherny_2026_habits_view";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // 部分瀏覽器在 file:// 或隱私模式下存取 localStorage 會丟例外
+  function load(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function button(text, onClick) {
+    var btn = el("button", "", text);
+    btn.type = "button";
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function findHeading(text) {
+    var list = document.querySelectorAll("#main h2");
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].textContent.indexOf(text) !== -1) return list[i];
+    }
+    return null;
+  }
+
+  /* 閱讀時間：中文每分鐘 450 字、英數每分鐘 220 詞；不計來源清單與檢核器 */
+  function mountReadingTime() {
+    var byline = document.querySelector("header.hero .byline");
+    var article = document.querySelector("#main > article");
+    if (!byline || !article || document.querySelector(".dg-readtime")) return;
+    var text = "";
+    for (var node = article.firstElementChild; node; node = node.nextElementSibling) {
+      if (node.tagName === "H2" && node.textContent.trim() === "來源清單") break;
+      if (node.id !== "habit-explorer") text += node.textContent + " ";
+    }
+    var han = (text.match(/[\u3400-\u9fff]/g) || []).length;
+    var words = (text.match(/[A-Za-z0-9][A-Za-z0-9.,'%\/_-]*/g) || []).length;
+    var minutes = Math.max(1, Math.round(han / 450 + words / 220));
+    byline.insertAdjacentElement("afterend", el("p", "dg-readtime", "預估閱讀時間（約 " + minutes + " 分鐘）"));
+  }
+
+  /* 把「一、」包進 span 供排版懸掛；h2 的 textContent 維持不變 */
+  function markNumerals() {
+    document.querySelectorAll("#main > article > h2").forEach(function (h2) {
+      var first = h2.firstChild;
+      if (!first || first.nodeType !== 3) return;
+      var match = /^[一二三四五六七八九十]+、/.exec(first.nodeValue);
+      if (!match) return;
+      first.nodeValue = first.nodeValue.slice(match[0].length);
+      h2.insertBefore(el("span", "dg-num", match[0]), first);
+    });
+  }
+
+  function mountExplorer() {
+    var host = document.getElementById("habit-explorer");
+    if (!host) {
+      var heading = findHeading("12 習慣互動檢核器");
+      if (!heading) return;
+      host = el("div");
+      host.id = "habit-explorer";
+      (heading.nextElementSibling || heading).insertAdjacentElement("afterend", host);
+    }
+    host.textContent = "";
+    host.className = "dg-explorer";
+
+    var checked = load(STORE_KEY) || {};
+    var items = [];
+
+    var head = el("div", "dg-explorer-head");
+    var title = el("h3", "dg-explorer-title", "互動檢核器：12 個 Claude Code 習慣分層篩選");
+    title.id = "dg-explorer-title";
+    var score = el("span", "dg-explorer-score");
+    score.setAttribute("aria-live", "polite");
+    head.appendChild(title);
+    head.appendChild(score);
+    host.setAttribute("role", "region");
+    host.setAttribute("aria-labelledby", title.id);
+
+    var meter = el("div", "dg-meter");
+    meter.setAttribute("role", "progressbar");
+    meter.setAttribute("aria-label", "習慣實踐進度");
+    meter.setAttribute("aria-valuemin", "0");
+    meter.setAttribute("aria-valuemax", String(HABITS.length));
+
+    var tabs = el("div", "dg-tabs");
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "依類別篩選習慣");
+    var views = el("div", "dg-views");
+    views.setAttribute("role", "group");
+    views.setAttribute("aria-label", "切換檢視方式");
+    var filterStatus = el("p", "dg-sr");
+    filterStatus.setAttribute("role", "status");
+    var grid = el("div", "dg-grid");
+
+    function render() {
+      var done = 0;
+      items.forEach(function (item) {
+        var on = !!checked[item.habit.n];
+        if (on) done++;
+        item.box.checked = on;
+        item.card.classList.toggle("is-done", on);
+        item.segment.classList.toggle("is-on", on);
+      });
+      score.textContent = "已實踐 " + done + " / " + HABITS.length + " 項";
+      meter.setAttribute("aria-valuenow", String(done));
+      meter.setAttribute("aria-valuetext", score.textContent);
+    }
+
+    HABITS.forEach(function (h) {
+      var card = el("article", "dg-card");
+      var risk = RISK[h.risk.charAt(0)];
+      var heading = el("h4", "dg-card-title", h.title);
+      heading.id = "dg-habit-" + h.n;
+      card.setAttribute("aria-labelledby", heading.id);
+
+      var label = el("label", "dg-check-label");
+      var box = el("input");
+      box.type = "checkbox";
+      box.setAttribute("aria-describedby", heading.id);
+      box.addEventListener("change", function () {
+        checked[h.n] = box.checked;
+        save(STORE_KEY, checked);
+        render();
+      });
+      label.appendChild(box);
+      label.appendChild(el("span", "", "我已採用這項做法"));
+
+      card.appendChild(el("span", "dg-card-num", "#" + h.n));
+      card.appendChild(el("span", "dg-card-tag", h.label + " · " + h.layer));
+      card.appendChild(el("span", "dg-risk " + risk.cls, risk.text));
+      card.appendChild(heading);
+      card.appendChild(el("p", "dg-card-meta dg-card-note", h.note));
+      card.appendChild(el("p", "dg-card-meta dg-card-risk", "治理風險：" + h.risk));
+      card.appendChild(label);
+      grid.appendChild(card);
+
+      var segment = el("span");
+      meter.appendChild(segment);
+      items.push({ habit: h, card: card, box: box, segment: segment });
+    });
+
+    function press(group, active) {
+      group.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === active));
+      });
+    }
+
+    TABS.forEach(function (t) {
+      var tab = button(t.text, function () {
+        var shown = 0;
+        press(tabs, tab);
+        items.forEach(function (item) {
+          var match = t.id === "all" || item.habit.cat === t.id;
+          item.card.hidden = !match;
+          if (match) shown++;
+        });
+        filterStatus.textContent = "目前顯示 " + shown + " 項";
+      });
+      tab.className = "dg-tab";
+      tabs.appendChild(tab);
+    });
+    press(tabs, tabs.firstChild);
+
+    function setView(isList) {
+      grid.classList.toggle("is-list", isList);
+      press(views, isList ? listBtn : cardBtn);
+    }
+    var cardBtn = button("卡片", function () { setView(false); save(VIEW_KEY, "grid"); });
+    var listBtn = button("清單", function () { setView(true); save(VIEW_KEY, "list"); });
+    views.appendChild(cardBtn);
+    views.appendChild(listBtn);
+    setView(load(VIEW_KEY) === "list");
+
+    var reset = button("重設勾選", function () {
+      checked = {};
+      save(STORE_KEY, checked);
+      render();
+    });
+    reset.className = "dg-reset";
+
+    var actions = el("div", "dg-actions");
+    actions.appendChild(views);
+    actions.appendChild(reset);
+    var toolbar = el("div", "dg-toolbar");
+    toolbar.appendChild(tabs);
+    toolbar.appendChild(actions);
+
+    [head, meter, toolbar, filterStatus, grid].forEach(function (part) { host.appendChild(part); });
+    render();
+  }
+
+  function mountFab() {
+    if (document.getElementById("dg-fab")) return;
+    var checker = findHeading("12 習慣互動檢核器");
+    var conclusion = findHeading("結論");
+    var fab = el("nav");
+    fab.id = "dg-fab";
+    fab.setAttribute("aria-label", "快捷跳轉");
+    function add(text, hash) {
+      var link = el("a", "", text);
+      link.href = hash;
+      fab.appendChild(link);
+    }
+    if (checker) add("互動檢核器", "#" + checker.id);
+    if (conclusion) add("結論", "#" + conclusion.id);
+    add("回到頂部", "#top");
+    document.body.appendChild(fab);
+    document.body.classList.add("has-dg-fab");
+  }
+
+  /* 進度線與 scroll spy 共用一個 passive listener，每個 frame 最多更新一次 */
+  function mountScroll() {
+    if (document.getElementById("dg-progress")) return;
+    var bar = el("div");
+    bar.id = "dg-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    var list = document.querySelector("nav.toc ul");
+    var sections = [];
+    document.querySelectorAll("nav.toc a[href^='#']").forEach(function (link) {
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (target) sections.push({ link: link, target: target });
+    });
+
+    var current = null;
+    var queued = false;
+
+    function activate(link) {
+      if (link === current) return;
+      if (current) {
+        current.classList.remove("is-active");
+        current.removeAttribute("aria-current");
+      }
+      current = link;
+      link.classList.add("is-active");
+      link.setAttribute("aria-current", "location");
+      // 只捲導覽列本身，避免干擾頁面垂直捲動
+      var a = link.getBoundingClientRect();
+      var b = list.getBoundingClientRect();
+      list.scrollTo({
+        left: list.scrollLeft + a.left - b.left - (b.width - a.width) / 2,
+        behavior: reduceMotion.matches ? "auto" : "smooth"
+      });
+    }
+
+    function update() {
+      queued = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.clipPath = "inset(0 " + (100 - ratio * 100).toFixed(2) + "% 0 0)";
+      if (!sections.length) return;
+      var active = sections[0];
+      if (max > 0 && window.scrollY >= max - 2) {
+        active = sections[sections.length - 1]; // 末節太短、捲不到頂端時仍能標記
+      } else {
+        sections.forEach(function (s) {
+          if (s.target.getBoundingClientRect().top <= 130) active = s;
+        });
+      }
+      activate(active.link);
+    }
+
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue, { passive: true });
+    window.addEventListener("load", queue);
+    update();
+  }
+
+  /* 揭示只看位置：top < 視窗高 * 1.05 就揭示，已捲過上方的元素也算。
+     IntersectionObserver 在元素從視窗下方直接跳到上方時不會觸發，所以不採用。
+     點錨點或高速捲動時，一次揭示全部剩餘元素且不播過場。 */
+  function mountReveal() {
+    if (reduceMotion.matches) return;
+    var FAST = 2.5; // px/ms，高於一般閱讀捲動
+    var pending = [];
+    var queued = false;
+    var lastY = window.scrollY;
+    var lastT = performance.now();
+
+    function nearView(rect) { return rect.top < window.innerHeight * 1.05; }
+
+    document.querySelectorAll(
+      "#main > article > h2, #main > article > figure, #main > article > aside, #main > article > section, #main > article > .table-scroll"
+    ).forEach(function (node) {
+      if (nearView(node.getBoundingClientRect())) return;
+      node.classList.add("dg-reveal");
+      pending.push(node);
+    });
+
+    function show(node, instant) {
+      if (instant) node.classList.add("is-now");
+      node.classList.add("is-in");
+    }
+
+    function revealAll() {
+      pending.forEach(function (node) { show(node, true); });
+      pending = [];
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    }
+
+    function check() {
+      queued = false;
+      if (!pending.length) return;
+      var now = performance.now();
+      var distance = Math.abs(window.scrollY - lastY);
+      var speed = distance / Math.max(16, now - lastT);
+      lastY = window.scrollY;
+      lastT = now;
+      if (speed > FAST || distance > window.innerHeight) { revealAll(); return; }
+      pending = pending.filter(function (node) {
+        var rect = node.getBoundingClientRect();
+        if (!nearView(rect)) return true;
+        show(node, rect.bottom < 0);
+        return false;
+      });
+    }
+
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(check);
+    }
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue, { passive: true });
+    window.addEventListener("load", queue);
+    window.addEventListener("hashchange", revealAll);
+    document.addEventListener("click", function (event) {
+      if (event.target.closest("a[href^='#']")) revealAll();
+    });
+  }
+
+  function init() {
+    mountReadingTime();
+    markNumerals();
+    mountExplorer();
+    mountFab();
+    mountScroll();
+    mountReveal();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

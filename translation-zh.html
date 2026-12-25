@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230f7b6c%27/%3E%3Cpath d=%27M12 46 26 30l8 8 18-22%27 stroke=%27white%27 stroke-width=%277%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<title>Boris Cherny「This is how I use Claude Code today」全文繁中譯本</title>
+<meta name="description" content="Boris Cherny 2026-12-23 發表的 13 則 X 串文完整繁體中文譯本，涵蓋 Projects、雲端執行、Auto Mode、verify 技能、Routines、MCP、威脅模型與自動化 Code Review。">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="Boris Cherny「This is how I use Claude Code today」全文繁中譯本">
+<meta property="og:description" content="Boris Cherny 2026-12-23 發表的 13 則 X 串文完整繁體中文譯本，涵蓋 Projects、雲端執行、Auto Mode、verify 技能、Routines、MCP、威脅模型與自動化 Code Review。">
+<meta property="og:image" content="https://lushinshang.github.io/bcherny-claude-code-2026/images/og-hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="從本機堆疊終端機視窗演進為雲端專案編排與自動驗證軌道的社論插畫">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Boris Cherny「This is how I use Claude Code today」全文繁中譯本">
+<meta name="twitter:description" content="Boris Cherny 2026-12-23 發表的 13 則 X 串文完整繁體中文譯本，涵蓋 Projects、雲端執行、Auto Mode、verify 技能、Routines、MCP、威脅模型與自動化 Code Review。">
+<meta name="twitter:image" content="https://lushinshang.github.io/bcherny-claude-code-2026/images/og-hero.jpg">
+<meta property="og:url" content="https://lushinshang.github.io/bcherny-claude-code-2026/translation-zh.html">
+<style>
+:root{
+  --bg:#f9f7f4; --surface:#fffdf9; --ink:#1a1a1a; --muted:#5f5b54; --line:#e4dfd6;
+  --accent:#0f7b6c; --accent-ink:#0b5c51; --note:#f0ebe1; --code:#ece6d8; --link:#1f5f99;
+  --card:#fff6e8; --card-line:#e8c99a; --shadow:0 6px 24px rgba(40,30,10,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1b1a18; --surface:#26241f; --ink:#ece8de; --muted:#aaa497; --line:#3a3730;
+    --accent:#4fc1ad; --accent-ink:#7fd6c6; --note:#2f2c25; --code:#33302a; --link:#8fbde8;
+    --card:#2d2820; --card-line:#5b4a30; --shadow:0 6px 24px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);overflow-x:hidden;
+  font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;letter-spacing:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--accent);color:#fff;padding:8px 14px;z-index:300}
+.skip:focus{left:8px;top:8px}
+nav.toc{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.toc ul{list-style:none;margin:0 auto;padding:0 16px;max-width:1120px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+  white-space:nowrap;-webkit-overflow-scrolling:touch;min-height:52px;align-items:center}
+nav.toc ul::-webkit-scrollbar{display:none}
+nav.toc a{display:inline-block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;min-height:36px}
+nav.toc a:hover,nav.toc a:focus-visible{background:var(--note);color:var(--ink)}
+a{color:var(--link);overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px 80px}
+header.hero{padding:56px 0 8px;text-align:center}
+.eyebrow{margin:0 0 8px;color:var(--accent-ink);font-weight:700;letter-spacing:0;font-size:14px}
+h1{margin:0 auto 14px;max-width:820px;font-size:clamp(1.7rem,1.2rem + 2vw,2.6rem);line-height:1.3;text-wrap:balance}
+.byline{margin:0 0 6px;color:var(--muted);font-size:14px}
+.video-link{margin:0 0 28px;font-size:14px}
+figure{margin:32px 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:var(--ar-d,16/9);object-fit:contain;border-radius:12px;
+  box-shadow:var(--shadow);background:var(--surface);cursor:zoom-in}
+@media (max-width:640px){figure picture img{aspect-ratio:var(--ar-m,9/16)}}
+@media (max-width:640px){figure.hero-figure picture img{max-width:300px;margin:0 auto}}
+figure.hero-figure{max-width:720px;margin-left:auto;margin-right:auto}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+p.figcap{margin:-18px auto 1.4em;text-align:center;font-size:14px;color:var(--muted)}
+figcaption{margin:10px auto 0;max-width:720px;font-size:14px;line-height:1.55;color:var(--muted);text-align:center}
+article{max-width:720px;margin:0 auto}
+article figure.section-figure{margin-left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px))}
+h2{margin:56px 0 12px;font-size:1.55rem;line-height:1.4;scroll-margin-top:72px;text-wrap:balance;
+  border-left:5px solid var(--accent);padding-left:14px;margin-left:-19px}
+h3{margin:36px 0 8px;font-size:1.2rem;line-height:1.45}
+p{margin:0 0 1.1em}
+ul,ol{margin:0 0 1.2em;padding-left:1.4em}
+li{margin:.35em 0}
+strong{font-weight:700}
+code{background:var(--code);padding:.1em .4em;border-radius:5px;font:0.9em ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+section.summary-card{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:6px 22px 10px;margin:24px 0 8px;box-shadow:var(--shadow)}
+section.summary-card h2{margin:14px 0 8px;font-size:1.2rem;border-left:0;padding-left:0;margin-left:0}
+section.summary-card p{margin:0 0 .8em;font-size:16.5px}
+ol.takeaways{padding-left:1.6em}
+ol.takeaways li{margin:.8em 0;padding-left:.2em}
+ol.takeaways li::marker{color:var(--accent-ink);font-weight:700}
+ul.sources li{overflow-wrap:anywhere}
+aside.note{background:var(--note);border-left:4px solid var(--accent);border-radius:8px;padding:12px 16px;margin:0 0 1.6em;font-size:15px;color:var(--ink)}
+aside.note p,aside.note ul{margin:0 0 .6em}
+aside.note ul{padding-left:1.3em}
+figure.diagram{margin:28px 0}
+.mermaid-scroll{overflow-x:auto;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;-webkit-overflow-scrolling:touch}
+.mermaid-scroll pre{margin:0;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;color:var(--ink)}
+.mermaid-scroll svg{display:block;margin:0 auto;height:auto;max-width:100%}
+.table-scroll{overflow-x:auto;margin:0 0 1.6em;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.table-scroll table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px;line-height:1.55}
+.table-scroll th,.table-scroll td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table-scroll th{background:var(--note);font-weight:700}
+.table-scroll tr:last-child td{border-bottom:0}
+.table-scroll td.k{font-weight:600;white-space:nowrap}
+.table-scroll td.nw{white-space:nowrap}
+.table-scroll.wide{margin-left:50%;transform:translateX(-50%);width:min(1040px,calc(100vw - 32px))}
+@media (max-width:640px){.table-scroll.wide{margin-left:0;transform:none;width:auto}}
+@media (max-width:640px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0}
+  .table-scroll thead{position:absolute;left:-9999px}
+  .table-scroll tr,.table-scroll td{display:block}
+  .table-scroll tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .table-scroll tr:last-child{border-bottom:0}
+  .table-scroll td{padding:2px 0;border:0}
+  .table-scroll td.k{color:var(--accent-ink);white-space:normal}
+  .table-scroll td.nw{white-space:normal}
+  .table-scroll td::before{content:attr(data-label) "：";font-weight:700;color:var(--muted);font-size:13px}
+}
+
+p.lede{margin:0 auto 10px;max-width:760px;color:var(--muted);font-size:16px;line-height:1.65}
+footer{max-width:720px;margin:64px auto 0;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.lightbox{display:none;position:fixed;inset:0;z-index:200;background:rgba(20,18,14,.9);align-items:center;justify-content:center;padding:24px}
+.lightbox.is-open{display:flex}
+.lightbox img{max-width:96vw;max-height:90vh;width:auto;height:auto;border-radius:8px;box-shadow:0 12px 48px rgba(0,0,0,.5);background:#fff}
+.lightbox button{position:absolute;top:14px;right:14px;min-width:44px;min-height:44px;padding:8px 14px;border:0;border-radius:999px;
+  background:#fff;color:#222;font-size:15px;cursor:pointer}
+@media (max-width:760px){
+  h2{margin-left:0;border-left:0;padding-left:0;border-top:3px solid var(--accent);padding-top:10px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .page{padding:0 16px 64px}
+  header.hero{padding-top:36px}
+  h2{font-size:1.35rem}
+  section.summary-card{padding:4px 16px 8px}
+}
+</style>
+<style data-theme>
+/* theme: editorial-graphite */
+:root{--bg:#f1f3f6;--surface:#ffffff;--ink:#111318;--muted:#464e5e;--line:#cfd6e0;--accent:#0038ff;--accent-ink:#0029cc;--note:#e8edf4;--code:#e3e8f0;--link:#0034d9;--card:#ffffff;--card-line:#111318;--shadow:0 10px 28px rgba(17,19,24,.07);--th-signal:#0038ff;--th-on-accent:#ffffff;--th-font-body:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--th-font-display:"PingFang TC","Hiragino Sans CNS","Helvetica Neue",Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;--th-font-mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--th-radius:2px;--th-radius-card:2px;--th-radius-note:0px;--th-radius-code:3px;--th-h2-bar-w:2px;--th-h1-size:clamp(1.95rem,1.25rem + 2.65vw,3.45rem);--th-h1-weight:900;--th-h1-spacing:-0.03em;--th-h1-line:1.18;}
+@media (prefers-color-scheme: dark){:root{--bg:#0c0e13;--surface:#141821;--ink:#eef2f8;--muted:#9ba6ba;--line:#283040;--accent:#6ea0ff;--accent-ink:#92bcff;--note:#161c28;--code:#1d2433;--link:#85b0ff;--card:#141821;--card-line:#3c4860;--shadow:0 14px 36px rgba(0,0,0,.48);--th-signal:#d4ff1f;--th-on-accent:#0c0e13;}}
+.skip{color:var(--th-on-accent)}
+body{font-family:var(--th-font-body)}
+h1,h2,h3{font-family:var(--th-font-display)}
+code,.mermaid-scroll pre{font-family:var(--th-font-mono)}
+h2{margin-left:0;padding-left:0;border-left:0;border-top:2px solid var(--th-signal,var(--accent));padding-top:10px}
+@media (min-width:761px){section.summary-card h2{border-top:0;padding-top:0}}
+header.hero{text-align:left;max-width:720px;margin-left:auto;margin-right:auto}
+header.hero h1,header.hero p.lede{margin-left:0}
+h1{word-break:keep-all;overflow-wrap:anywhere;font-size:var(--th-h1-size);font-weight:var(--th-h1-weight);letter-spacing:var(--th-h1-spacing);line-height:var(--th-h1-line);}
+figure img,.mermaid-scroll,.table-scroll,.lane{border-radius:var(--th-radius)}
+section.summary-card{border-radius:var(--th-radius-card)}
+aside.note{border-radius:var(--th-radius-note)}
+code{border-radius:var(--th-radius-code)}
+</style>
+<style data-polish>
+/* ==========================================================================
+   extra_r3.css：editorial-graphite 第 3 輪定稿
+   完整取代 extra_r2.css，搭配 extra_r2.js 使用。零外部資源。
+   動態只使用 opacity 與獨立的 translate 屬性。
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+:root {
+  --dg-wide: 1040px;
+  --dg-gutter: 160px;
+  --dg-radius: 4px;
+  --dg-rule: #111318;
+  --dg-dot: rgba(17, 19, 24, .13);
+  --dg-sel-bg: #0029cc;
+  --dg-sel-ink: #ffffff;
+  --dg-seg: #cfd6e0;
+  --dg-control: #6b7588;
+  --dg-hi-bg: #fde4e4;  --dg-hi-ink: #970f16;
+  --dg-mid-bg: #fcecc8; --dg-mid-ink: #6d4200;
+  --dg-low-bg: #daf1e5; --dg-low-ink: #0a5236;
+  --dg-shadow: 0 1px 2px rgba(17, 19, 24, .06), 0 12px 28px -12px rgba(17, 19, 24, .18);
+  --dg-shadow-hover: 0 2px 4px rgba(17, 19, 24, .08), 0 28px 52px -18px rgba(17, 19, 24, .34);
+  --dg-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --line: #364157;
+    --card-line: #4a5872;
+    --dg-rule: #66748f;
+    --dg-dot: rgba(238, 242, 248, .11);
+    --dg-sel-bg: #6ea0ff;
+    --dg-sel-ink: #0c0e13;
+    --dg-seg: #313b4e;
+    --dg-control: #7b89a3;
+    --dg-hi-bg: #43191d;  --dg-hi-ink: #ffb9b9;
+    --dg-mid-bg: #3b2b0c; --dg-mid-ink: #ffd684;
+    --dg-low-bg: #10301f; --dg-low-ink: #94e6bc;
+    --dg-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -12px rgba(0, 0, 0, .6);
+    --dg-shadow-hover: 0 2px 4px rgba(0, 0, 0, .5), 0 30px 56px -18px rgba(0, 0, 0, .9);
+  }
+  /* 深底亮字視覺上會變粗，內文粗體降一級 */
+  #main strong { font-weight: 600; }
+}
+
+/* 2. 紙本底紋與正文節奏 ------------------------------------------------------ */
+/* 黏頂導覽 52px：錨點與鍵盤往回聚焦時都不會被蓋住；標題落點維持 76px */
+html { scroll-padding-top: 60px; }
+body {
+  position: relative;
+  font-size: 18px;
+  line-height: 1.85;
+  line-break: strict;
+  text-autospace: normal;
+}
+/* 點陣只鋪在刊頭，往下淡出，不進入正文 */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 720px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, var(--dg-dot) 1px, rgba(0, 0, 0, 0) 1.5px);
+  background-size: 20px 20px;
+  -webkit-mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0));
+  mask-image: linear-gradient(#000 35%, rgba(0, 0, 0, 0));
+}
+/* 鍵盤聚焦：只用 outline，不佔用 box-shadow（導覽列以它畫作用中底線） */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.lightbox button:focus-visible { outline-color: #ffffff; }
+.lightbox button { transition: none; }
+::selection { background: var(--dg-sel-bg); color: var(--dg-sel-ink); }
+a { text-decoration-thickness: 1px; text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+#main > article > p { margin-bottom: 1.25em; }
+#main > article > ul > li,
+#main > article > ol > li { margin: .7em 0; }
+#main > article > ul > li::marker { color: var(--accent); }
+#main > article > ol > li::marker {
+  color: var(--accent-ink);
+  font-family: var(--dg-mono);
+  font-size: .88em;
+  font-weight: 700;
+}
+#main > article > #sec-1 + p { font-size: 1.16em; line-height: 1.8; }
+
+/* 3. 閱讀進度線與黏頂導覽 ---------------------------------------------------- */
+#dg-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--accent);
+  clip-path: inset(0 100% 0 0);
+}
+nav.toc {
+  background: color-mix(in srgb, var(--bg) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+nav.toc ul { max-width: 1240px; min-height: 52px; gap: 0; }
+nav.toc li { margin: 0; flex: none; }
+nav.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 11px;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+nav.toc a:hover,
+nav.toc a:focus-visible { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--dg-control); }
+nav.toc a:focus-visible { outline-offset: -4px; }
+nav.toc a.is-active { color: var(--accent-ink); box-shadow: inset 0 -2px 0 var(--accent); }
+
+/* 4. Hero ------------------------------------------------------------------- */
+header.hero {
+  max-width: var(--dg-wide);
+  padding: 88px 0 20px;
+}
+header.hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  font-size: 15px;
+  letter-spacing: .12em;
+}
+header.hero .eyebrow::before {
+  content: "";
+  width: 56px;
+  height: 6px;
+  background: var(--accent);
+}
+header.hero h1 {
+  max-width: none;
+  margin: 0 0 36px;
+  font-size: clamp(2.05rem, 1.1rem + 4vw, 4.1rem);
+  line-height: 1.16;
+  letter-spacing: -.02em;
+}
+header.hero p.lede {
+  max-width: 36em;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem);
+  line-height: 1.75;
+}
+header.hero .byline { margin: 20px 0 0; font-size: 14px; line-height: 1.7; }
+.dg-readtime {
+  justify-self: start;
+  width: fit-content;
+  margin: 12px 0 0;
+  padding: 5px 12px;
+  border: 1px solid var(--dg-control);
+  border-radius: var(--dg-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+/* 桌機：眉標、日期、閱讀時間併成一列，標題兩行，讓完整主圖收進 1440x900 首屏 */
+@media (min-width: 900px) {
+  header.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: 20px;
+    padding: 24px 0 0;
+  }
+  header.hero > * { grid-column: 1 / -1; }
+  header.hero .eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
+  header.hero .byline { grid-column: 2; grid-row: 1; margin: 0; }
+  header.hero .dg-readtime { grid-column: 3; grid-row: 1; margin: 0; padding: 2px 10px; }
+  header.hero h1 { margin: 14px 0 12px; font-size: clamp(2.2rem, 3.6vw, 3.25rem); line-height: 1.14; }
+  header.hero p.lede { max-width: none; font-size: 17px; line-height: 1.6; }
+  #main > article > figure.hero-figure { margin-top: 18px; }
+}
+
+/* 5. 章節標題 ---------------------------------------------------------------- */
+#main h2 { font-weight: 800; letter-spacing: -.01em; }
+#main > article > h2 {
+  position: relative;
+  margin: 104px 0 24px;
+  padding: 22px 0 0;
+  border: 0;
+  border-top: 2px solid var(--dg-rule);
+  font-size: clamp(1.55rem, 1.3rem + 1vw, 2.1rem);
+  line-height: 1.36;
+  scroll-margin-top: 16px;
+}
+#main > article > h2::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -2px;
+  width: 56px;
+  height: 6px;
+  background: var(--accent);
+}
+#main > article > h2 .dg-num { color: var(--accent-ink); }
+#main > article > h3 {
+  margin: 52px 0 14px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.5;
+  scroll-margin-top: 16px;
+}
+#main > article > h2 + h3 { margin-top: 32px; }
+code { font-size: .86em; }
+h2 code { font-weight: 700; }
+/* 桌機：章節線拉到寬版欄，數字懸掛在左側欄外 */
+@media (min-width: 1100px) {
+  #main > article > h2 {
+    margin-left: calc(var(--dg-gutter) * -1);
+    margin-right: calc(var(--dg-gutter) * -1);
+    padding-left: var(--dg-gutter);
+    padding-right: var(--dg-gutter);
+  }
+  #main > article > h2 .dg-num { position: absolute; left: 0; top: 22px; }
+}
+
+/* 6. 圖框與圖說 -------------------------------------------------------------- */
+figure { margin: 48px 0; }
+figure img {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--dg-radius);
+  background: var(--surface);
+  box-shadow: var(--dg-shadow);
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+figure img:hover { border-color: var(--dg-control); box-shadow: var(--dg-shadow-hover); }
+/* 向量圖自帶底色，去掉內距才不會因固定比例出現左右較寬的空邊 */
+figure.hero-figure img,
+figure img[src*="fig-evolution"] { padding: 0; }
+@media (prefers-color-scheme: dark) {
+  figure.hero-figure img,
+  figure img[src*="fig-evolution"] {
+    border-color: var(--card-line);
+    filter: brightness(.95) contrast(1.02);
+  }
+}
+/* 原圖僅 712px 寬，不放大以免失真；靠左與圖說對齊 */
+figure img[width="712"] { max-width: 712px; }
+figcaption {
+  max-width: none;
+  margin: 14px 0 0;
+  padding-left: 18px;
+  position: relative;
+  font-family: var(--dg-mono);
+  font-size: 13px;
+  line-height: 1.7;
+  text-align: left;
+}
+figcaption::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .5em;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+}
+@media (min-width: 761px) {
+  figure.hero-figure,
+  #habit-explorer {
+    --w: min(var(--dg-wide), 100vw - 56px);
+    width: var(--w);
+    max-width: none;
+    margin-left: calc(50% - var(--w) / 2);
+    margin-right: 0;
+  }
+}
+
+/* 7. 引言卡與摘要卡 ---------------------------------------------------------- */
+aside.note,
+blockquote {
+  margin: 40px 0;
+  padding: 24px 28px;
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 0 0 var(--dg-radius) var(--dg-radius);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.8;
+}
+aside.note > :last-child,
+blockquote > :last-child { margin-bottom: 0; }
+/* 刊頭圖下的製作聲明：降為附註，不與正文引言競爭 */
+.hero-figure + aside.note {
+  margin: 0 0 40px;
+  padding: 16px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+section.summary-card {
+  margin: 56px 0 0;
+  padding: 30px 34px 18px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--dg-radius);
+  box-shadow: var(--dg-shadow);
+}
+section.summary-card h2 {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-size: 1.4rem;
+  scroll-margin-top: 40px;
+}
+section.summary-card ul { list-style: none; margin: 0; padding: 0; }
+section.summary-card li { margin: 0; padding: 16px 0; border-top: 1px solid var(--line); font-size: 1rem; line-height: 1.8; }
+
+/* 8. 表格 -------------------------------------------------------------------- */
+.table-scroll {
+  margin: 40px 0;
+  border: 0;
+  border-top: 2px solid var(--dg-rule);
+  border-bottom: 1px solid var(--dg-rule);
+  border-radius: 0;
+}
+.table-scroll table { font-size: 15.5px; line-height: 1.7; }
+.table-scroll th, .table-scroll td { padding: 16px 18px; }
+.table-scroll th { font-size: 14px; }
+.table-scroll td.k { font-variant-numeric: tabular-nums; }
+/* 第七節風險表：風險欄固定窄欄不折行，寬度留給後兩欄長文 */
+.table-scroll td[data-label="風險"] { width: 6em; font-weight: 700; white-space: nowrap; }
+.table-scroll td[data-label="先做什麼"] { font-weight: 500; }
+
+/* 9. 互動檢核器 v2（以 id 限定範圍，疊加舊樣式時仍優先） ----------------------- */
+#habit-explorer {
+  margin-top: 40px;
+  margin-bottom: 40px;
+  padding: 32px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--dg-radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--dg-shadow);
+  line-height: 1.6;
+}
+#habit-explorer .dg-explorer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin: 0 0 18px;
+}
+#habit-explorer .dg-explorer-title { margin: 0; font-size: 1.3rem; font-weight: 800; line-height: 1.45; }
+#habit-explorer .dg-explorer-score {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* 12 格進度：第 n 格對應第 n 條習慣 */
+#habit-explorer .dg-meter { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 0 0 28px; }
+#habit-explorer .dg-meter span { height: 8px; background: var(--dg-seg); }
+#habit-explorer .dg-meter span.is-on { background: var(--accent); }
+#habit-explorer .dg-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 0 0 20px;
+}
+#habit-explorer .dg-tabs,
+#habit-explorer .dg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+#habit-explorer .dg-views { display: flex; }
+#habit-explorer .dg-views button + button { margin-left: -1px; }
+#habit-explorer button {
+  appearance: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border: 1px solid var(--dg-control);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+}
+#habit-explorer button:hover { border-color: var(--accent); color: var(--accent-ink); }
+#habit-explorer button:focus-visible { position: relative; z-index: 1; }
+#habit-explorer button[aria-pressed="true"],
+#habit-explorer button[aria-pressed="true"]:hover {
+  border-color: var(--dg-sel-bg);
+  background: var(--dg-sel-bg);
+  color: var(--dg-sel-ink);
+}
+
+#habit-explorer .dg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+#habit-explorer .dg-card {
+  display: grid;
+  grid-template: "num tag pill" auto "title title title" auto "note note note" auto "risk risk risk" 1fr "check check check" auto / auto 1fr auto;
+  align-items: center;
+  gap: 0 10px;
+  max-width: none;
+  margin: 0;
+  padding: 18px 18px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--dg-radius);
+  background: var(--bg);
+}
+#habit-explorer .dg-card[hidden] { display: none; }
+#habit-explorer .dg-card.is-done { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+#habit-explorer .dg-card-num {
+  grid-area: num;
+  color: var(--accent-ink);
+  font-family: var(--dg-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.04em;
+}
+#habit-explorer .dg-card-tag { grid-area: tag; color: var(--muted); font-size: 13px; line-height: 1.4; }
+#habit-explorer .dg-risk {
+  grid-area: pill;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+#habit-explorer .dg-risk.is-high { background: var(--dg-hi-bg); color: var(--dg-hi-ink); }
+#habit-explorer .dg-risk.is-mid { background: var(--dg-mid-bg); color: var(--dg-mid-ink); }
+#habit-explorer .dg-risk.is-low { background: var(--dg-low-bg); color: var(--dg-low-ink); }
+#habit-explorer .dg-card-title { grid-area: title; margin: 14px 0 8px; font-size: 1.08rem; font-weight: 800; line-height: 1.45; }
+#habit-explorer .dg-card-meta { margin: 0 0 8px; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+#habit-explorer .dg-card-note { grid-area: note; color: var(--ink); }
+#habit-explorer .dg-card-risk { grid-area: risk; align-self: start; }
+#habit-explorer .dg-check-label {
+  grid-area: check;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin: 4px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* 自訂勾選框：框線用 --muted，對卡片底色 >= 4.5:1；勾號由 ::after 的兩條 border 畫成 */
+#habit-explorer .dg-check-label input {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  display: grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid var(--muted);
+  border-radius: 3px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: none;
+}
+#habit-explorer .dg-check-label input::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -3px;
+  border: solid var(--dg-sel-ink);
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  opacity: 0;
+}
+#habit-explorer .dg-check-label:hover input { border-color: var(--accent); }
+#habit-explorer .dg-check-label input:checked { border-color: var(--dg-sel-bg); background: var(--dg-sel-bg); }
+#habit-explorer .dg-check-label input:checked::after { opacity: 1; }
+@media (forced-colors: active) {
+  #habit-explorer .dg-check-label input { appearance: auto; -webkit-appearance: auto; }
+  #habit-explorer .dg-check-label input::after { content: none; }
+  /* 高對比模式會清掉背景色與 box-shadow，選取態改用系統色與底線 */
+  #habit-explorer button[aria-pressed="true"],
+  #habit-explorer button[aria-pressed="true"]:hover {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+  #habit-explorer .dg-meter span { border: 1px solid CanvasText; }
+  #habit-explorer .dg-meter span.is-on,
+  #dg-progress { forced-color-adjust: none; background: Highlight; }
+  nav.toc a.is-active { text-decoration: underline; text-decoration-thickness: 2px; }
+}
+
+/* 精簡清單 */
+#habit-explorer .dg-grid.is-list { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+#habit-explorer .is-list .dg-card {
+  grid-template: "num title pill check" auto "num tag pill check" auto / 56px minmax(0, 1fr) auto 44px;
+  gap: 0 12px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+#habit-explorer .is-list .dg-card-title { margin: 0; font-size: 1rem; }
+#habit-explorer .is-list .dg-card-meta { display: none; }
+#habit-explorer .is-list .dg-check-label { justify-content: center; min-height: 44px; margin: 0; border: 0; }
+#habit-explorer .is-list .dg-check-label span,
+#habit-explorer .dg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#habit-explorer .is-list .dg-check-label { position: relative; }
+
+/* 10. 快捷條：窄版為底部工具列，寬版移到內容欄外 ------------------------------- */
+#dg-fab {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 1px solid var(--dg-control);
+  background: var(--surface);
+}
+#dg-fab a {
+  flex: 1 1 0;
+  max-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+#dg-fab a + a { border-left: 1px solid var(--line); }
+#dg-fab a:hover { color: var(--accent-ink); box-shadow: inset 0 2px 0 var(--accent); }
+#dg-fab a:focus-visible { outline-offset: -4px; }
+@media (max-width: 1299px) {
+  html { scroll-padding-bottom: 64px; }
+  body.has-dg-fab { padding-bottom: calc(49px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (min-width: 1300px) {
+  #dg-fab {
+    inset: auto 12px 24px auto;
+    width: 88px;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid var(--dg-control);
+    border-radius: var(--dg-radius);
+  }
+  #dg-fab a { flex: none; min-height: 44px; font-size: 13px; }
+  #dg-fab a + a { border-left: 0; border-top: 1px solid var(--line); }
+  #dg-fab a:hover { box-shadow: inset 2px 0 0 var(--accent); }
+}
+
+footer { margin-top: 104px; padding-top: 24px; border-top: 2px solid var(--dg-rule); line-height: 1.8; }
+
+/* 11. 手機 ------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  body { font-size: 17px; line-height: 1.82; }
+  header.hero { padding: 48px 0 8px; }
+  header.hero .eyebrow { margin-bottom: 20px; }
+  header.hero h1 { margin-bottom: 24px; line-height: 1.22; }
+  figure { margin: 36px 0; }
+  figure img { padding: 5px; }
+  figcaption { margin-top: 12px; padding-left: 16px; line-height: 1.65; }
+  /* 主圖與圖說成一組，再以較大間距接製作聲明 */
+  #main > article > figure.hero-figure { margin: 24px 0 28px; }
+  #main > article > h2 { margin-top: 76px; padding-top: 18px; }
+  aside.note, blockquote { padding: 20px; }
+  .hero-figure + aside.note { padding: 14px 0; }
+  section.summary-card { padding: 22px 20px 8px; }
+  .table-scroll tr { padding: 18px 16px; }
+  .table-scroll td { padding: 0 0 10px; overflow-wrap: anywhere; }
+  .table-scroll td:last-child { padding-bottom: 0; }
+  .table-scroll td::before { display: block; }
+  /* 風險表每列：風險面當列標題，風險等級與標籤同一行 */
+  .table-scroll td[data-label="風險面"] { padding-bottom: 4px; font-size: 17px; font-weight: 700; }
+  .table-scroll td[data-label="風險面"]::before { content: none; }
+  .table-scroll td[data-label="風險"] { width: auto; }
+  .table-scroll td[data-label="風險"]::before { display: inline; }
+  #habit-explorer { padding: 20px 16px; }
+  #habit-explorer .dg-actions { width: 100%; justify-content: space-between; }
+  #habit-explorer .is-list .dg-card { grid-template-columns: 40px minmax(0, 1fr) auto 44px; gap: 0 8px; padding: 12px 0; }
+  #habit-explorer .is-list .dg-card-num { font-size: 1.2rem; }
+}
+
+/* 12. 進場揭示：隱藏態只由 JS 加上，未執行 JS 時內容永遠可見 --------------------- */
+.dg-reveal { opacity: 0; translate: 0 14px; transition: opacity .35s ease-out, translate .35s ease-out; }
+h2.dg-reveal { translate: none; }
+.dg-reveal.is-in { opacity: 1; translate: none; }
+.dg-reveal.is-now { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .dg-reveal { opacity: 1; translate: none; transition: none; }
+  figure img { transition: none; }
+}
+@media print {
+  /* 深色模式下列印也一律白底黑字 */
+  :root {
+    --bg: #ffffff; --surface: #ffffff; --card: #ffffff; --note: #f1f3f6; --code: #eceff4;
+    --ink: #111318; --muted: #464e5e; --line: #b9c1cd; --card-line: #6b7588;
+    --accent: #0038ff; --accent-ink: #0029cc; --link: #0029cc;
+    --dg-rule: #111318; --dg-seg: #cfd6e0; --dg-control: #6b7588;
+    --dg-sel-bg: #0029cc; --dg-sel-ink: #ffffff;
+    --dg-hi-bg: #fde4e4;  --dg-hi-ink: #970f16;
+    --dg-mid-bg: #fcecc8; --dg-mid-ink: #6d4200;
+    --dg-low-bg: #daf1e5; --dg-low-ink: #0a5236;
+    --dg-shadow: none;
+  }
+  .dg-reveal { opacity: 1 !important; translate: none !important; transition: none !important; }
+  nav.toc, #dg-progress, #dg-fab, .skip, .lightbox, body::before,
+  #habit-explorer .dg-toolbar { display: none !important; }
+  body { overflow: visible; font-size: 10.5pt; line-height: 1.7; }
+  body.has-dg-fab { padding-bottom: 0; }
+  .page { max-width: none; padding: 0; }
+  header.hero, article, footer { max-width: none; }
+  header.hero { padding-top: 0; }
+  header.hero h1 { font-size: 24pt; }
+  /* 寬版元素收回紙張內 */
+  figure.hero-figure, #habit-explorer { --w: 100%; }
+  article figure.section-figure, .table-scroll.wide { width: 100%; }
+  .table-scroll { overflow: visible; }
+  .table-scroll table { min-width: 0; font-size: 9pt; line-height: 1.55; }
+  .table-scroll th, .table-scroll td { padding: 6pt 8pt; }
+  #main > article > h2 { margin: 28pt 0 10pt; padding: 12pt 0 0; font-size: 16pt; }
+  #main > article > h2 .dg-num { position: static; }
+  figure img { max-height: 150mm; box-shadow: none; }
+  figure.hero-figure img, figure img[src*="fig-evolution"] { filter: none; }
+  #habit-explorer { padding: 12pt; }
+  #habit-explorer .dg-grid:not(.is-list) { grid-template-columns: 1fr 1fr; }
+  /* 等級、勾選與章節色條靠底色傳達，要求照樣印出 */
+  .dg-risk, .dg-meter span, .dg-check-label input, #main > article > h2::before,
+  header.hero .eyebrow::before, .table-scroll th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* 來源清單印出完整網址，紙本仍可查證 */
+  #sec-13 + ol a[target="_blank"]::after { content: "（" attr(href) "）"; font-size: 8pt; overflow-wrap: anywhere; }
+  p, li { orphans: 3; widows: 3; }
+  figure, aside.note, .dg-card, tr { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<nav class="toc" aria-label="章節導覽"><ul><li><a href="#sec-1" title="開場貼文（0 / 12）">開場貼文</a></li><li><a href="#sec-2" title="1 / 我 95% 的工作都在 Projects，5% 在 Tag">1 / 我 95% 的工作都在 Projects，5% 在 Tag</a></li><li><a href="#sec-3" title="2 / 我把所有事情都跑在雲端">2 / 我把所有事情都跑在雲端</a></li><li><a href="#sec-4" title="3 / 我所有操作都開 Auto Mode">3 / 我所有操作都開 Auto Mode</a></li><li><a href="#sec-5" title="4 / 我給 Claude 一套檢查自己成果的方法">4 / 我給 Claude 一套檢查自己成果的方法</a></li><li><a href="#sec-6" title="5 / 我超常使用 Routines（排程例行任務）">5 / 我超常使用 Routines</a></li><li><a href="#sec-7" title="6 / 我告訴 Claude 我要什麼，但不過度規定步驟">6 / 我告訴 Claude 我要什麼，但不過度規定步驟</a></li><li><a href="#sec-8" title="7 / 我把自己的工具和 MCP 交給 Claude">7 / 我把自己的工具和 MCP 交給 Claude</a></li><li><a href="#sec-9" title="8 / 我把產品原則、設計原則和威脅模型寫進程式碼庫">8 / 我把產品原則、設計原則和威脅模型寫進程式碼庫</a></li><li><a href="#sec-10" title="9 / 我自動化自己的 Code Review、PR 護航與核准">9 / 我自動化自己的 Code Review、PR 護航與核准</a></li><li><a href="#sec-11" title="10 / 我用 Claude 把能優化的東西通通優化">10 / 我用 Claude 把能優化的東西通通優化</a></li><li><a href="#sec-12" title="11 / 我很愛叫 Claude 做解說影片跟互動 Artifacts">11 / 我很愛叫 Claude 做解說影片跟互動 Artifacts</a></li><li><a href="#sec-13" title="12 / 我會叫 Claude 去做那些「我以為太難」的事">12 / 我會叫 Claude 去做那些「我以為太難」的事</a></li></ul></nav>
+<div class="page">
+<header class="hero">
+<p class="eyebrow">全文譯本（非官方）</p>
+<h1>Boris Cherny「This is how I use Claude Code today」全文繁中譯本</h1>
+<p class="lede">2026 年 12 月 23 日 X 串文（共 13 則）完整譯文，採台灣繁體中文用語</p>
+<p class="byline">原文：Boris Cherny（2026-12-23）　譯本整理：2026-12-25</p>
+</header>
+<main id="main"><article>
+<aside class="note"><p>本頁為 <a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer">Boris Cherny 2026-12-23 X 串文</a>（共 13 則）的非官方繁體中文全文譯本，由 AI 模型依 <code>api.fxtwitter.com</code> 取得之逐字原文翻譯，未經人工逐句校稿；原文版權屬原作者。專有名詞保留英文對照，如有出入以原文為準。</p></aside>
+<h2 id="sec-1">開場貼文（0 / 12）</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821781680509089" target="_blank" rel="noopener noreferrer"><code>2135821781680509089</code></a> · 2026-12-23</p></aside>
+<p>我在 2024 年建立了 Claude Code。從那之後，團隊推出了非常多新功能，模型也變得強大許多。</p>
+<p>距離我上次分享自己怎麼使用 Claude Code，已經改變了很多。我現在的用法，跟一年前完全不一樣了。</p>
+<p>那就開始吧。這就是我今天使用 Claude Code 的方式。</p>
+<h2 id="sec-2">1 / 我 95% 的工作都在 Projects，5% 在 Tag</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821783450460597" target="_blank" rel="noopener noreferrer"><code>2135821783450460597</code></a></p></aside>
+<p>過去我會開一堆終端機分頁、同一個 repo 做好幾份本地 checkout，在分頁之間來回切換，只為了不讓手上的幾個 Claude 卡住。不過習慣這樣工作的人都知道，這很磨人：注意力會被切碎，你會把所有時間花在切分頁，而不是真的在做事。</p>
+<p>Projects 可以解決這個問題，也是我現在最喜歡的寫程式方式。我會同時跑幾個 Projects，丟給它們比較大的任務（就像截圖裡的「build a local egress proxy／打造本地對外出口代理」）。Claude 接著會自己調度子代理（subagents）去執行，只有在需要幫忙時才浮上來找我。它一次處理的工作量比單一 session 大得多，所以我不用一直盯著幫它排除卡點。</p>
+<p>不用 Projects 的時候，我就用 Slack 裡的 Tag。我現在不太常開 CLI 了，不過很多同事還是偏好終端機。沒有哪一種方法適合所有人——每個人的習慣都不同。</p>
+<p>想試試看的話，打開 Claude 桌面版 App 的 Code 分頁，建一個專案就能開始。</p>
+<p>（附圖：<code>orig-tip1-projects.jpg</code> — 顯示 <code>CC Sandboxing</code> 專案、模型 <code>Opus 5.6</code>，右側 <code>Tasks (9+)</code> 出現 <code>Waiting on you</code> 人工確認狀態。）</p>
+<h2 id="sec-3">2 / 我把所有事情都跑在雲端</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821785723757018" target="_blank" rel="noopener noreferrer"><code>2135821785723757018</code></a></p></aside>
+<p>兩年前，Claude Code 最神奇的地方就是它跑在本機。但時間久了，我撞上一堆痛點：筆電得一直開著、要維護好幾份本地 checkout 還得記得清掉舊的 git worktree、而且同時跑太多個 <code>tsc</code> 會讓整台筆電直接當機。</p>
+<p>大概半年前，我把所有工作都搬到雲端執行，從此再也沒回頭。稍微設定一下之後，那些痛點就全不見了，而且 Claude 可以無人看管地連續跑好幾個小時、好幾天，甚至好幾個禮拜，我不用再當保母。</p>
+<p>只有真正綁定本機的任務（例如排查 Wi-Fi 變慢、清理硬碟空間），我才會開 local session；其他所有事情都在雲端完成。</p>
+<p>（附圖：<code>orig-tip2-cloud.png</code> — <code>Runs on</code> 下拉選單，選項為 <code>Cloud</code>（已勾選）、<code>Local</code>、<code>Other machines</code>。）</p>
+<h2 id="sec-4">3 / 我所有操作都開 Auto Mode</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821787854422273" target="_blank" rel="noopener noreferrer"><code>2135821787854422273</code></a></p></aside>
+<p>如果你受夠了 Claude 每次要跑指令就問你一次，害你一直點 yes、yes、yes，那 Auto Mode 就是答案。它會用第二個 Claude 來判斷某個工具呼叫該不該放行，讓 Claude 可以連續跑更久，不必等你盯場。</p>
+<p>Auto Mode 是免費的，而且所有方案都預設內建。現在它已經相當會判斷哪些指令你本來就會放行，不太會莫名其妙擋掉正常操作。</p>
+<p>它也會越用越聰明。如果 Auto Mode 誤擋了不該擋的指令，只要跑 <code>/permissions</code>，告訴它這次放行，或以後都直接放行就好。</p>
+<p>附帶官方文章：<a href="https://claude.com/resources/articles/auto-mode-default-in-claude-code" target="_blank" rel="noopener noreferrer">Auto mode is now the default in Claude Code</a></p>
+<h2 id="sec-5">4 / 我給 Claude 一套檢查自己成果的方法</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821789733499201" target="_blank" rel="noopener noreferrer"><code>2135821789733499201</code></a></p></aside>
+<p>這大概是跟一年前相比，至今依然同樣關鍵的一招。</p>
+<p>讓 Claude 有辦法做端對端（end-to-end）測試超級重要——不管是用 Claude 桌面版內建的 iOS 模擬器、裝 Claude Chrome 擴充功能讓它自己去點你的網站，或是讓它能啟動一個跑著你服務的 Docker 容器。</p>
+<p>只要 Claude 能自己驗證成果，結果就會好上許多。它可以自己抓 bug、測邊界案例（edge cases），還能把視覺上跑掉的地方修好。</p>
+<p>最推薦的做法，是建一個叫做 <code>verify</code> 的 skill，把驗證指示寫在裡面，放進對應目錄的 <code>.claude/skills/</code> 資料夾。你在 codebase 裡想放幾個都可以，甚至還能巢狀結構，Claude 會自己知道該去用哪一個。</p>
+<p>（附圖：<code>orig-tip4-verify.jpg</code> — <code>apps/cli/.claude/skills/verify/SKILL.md</code> 實例，步驟包含 <code>bun run build</code>、刻意用極端輸入與中途中斷試著搞壞 CLI、最後回報執行結果與錯誤。）</p>
+<h2 id="sec-6">5 / 我超常使用 Routines（排程例行任務）</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821792099041602" target="_blank" rel="noopener noreferrer"><code>2135821792099041602</code></a></p></aside>
+<p>Routines 可以讓 Claude 照排程自己做事，不用你一直進去檢查。我每週都用 Routines 跑一大堆維護型工作：</p>
+<ul><li>刪除沒用到的程式碼（dead code）</li><li>對 App 做模糊測試（fuzzing）找當機點</li><li>把已經上線的實驗分支內聯（inline）整理掉</li><li>修復不穩定的測試（flaky tests）</li><li>優化 CI 速度</li><li>縮小 bundle 體積</li><li>讓文件保持最新狀態</li><li>等等。</li></ul>
+<p>想啟動一個 routine，直接叫 Claude 或在 Slack 呼叫 Tag 就好。不用花老半天雕琢什麼完美 prompt——Claude 聽得懂你的意思。</p>
+<h2 id="sec-7">6 / 我告訴 Claude 我要什麼，但不過度規定步驟</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821793848156191" target="_blank" rel="noopener noreferrer"><code>2135821793848156191</code></a></p></aside>
+<p>用舊模型時，你得一步一步寫死要 Claude 怎麼做，還得緊盯進度；不然它做不出你要的東西。</p>
+<p>現在只要像對同事說話一樣，給 Claude 一個高層級的目標就好。舉個例子，假設你想讓它修好那些時好時壞的測試（flaky tests）：</p>
+<ul><li><strong>糟糕的 prompt</strong>：「檢查 <code>tests/unit/</code> 底下的每個單元測試並各跑 5 次，找出 flaky tests。把結果記進 <code>results.txt</code>。接著開一個新 agent 去檢查每個結果。最後給我清單，讓我確認並告訴你要修哪些。」</li><li><strong>好的 prompt</strong>：「找出我們所有 flaky tests 的根本原因並修好。用 CI 的數據去抓不穩的測試。查得徹底一點。每週跑一次。」</li></ul>
+<h2 id="sec-8">7 / 我把自己的工具和 MCP 交給 Claude</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821795576156378" target="_blank" rel="noopener noreferrer"><code>2135821795576156378</code></a></p></aside>
+<p>Claude 常常做錯判斷或沒看到全貌，原因往往是脈絡（context）不夠。每次碰到這種情況，我都會反問自己：「如果我是 Claude，我需要什麼樣的脈絡才能做得更好？」</p>
+<p>久而久之，我在每個 session 都會常駐接上這幾個 MCP（Model Context Protocol）：GitHub、Datadog、Slack、BigQuery、Google Docs，還有其他幾個。這些就是我們上班本來就在用的工具；把它們接給 Claude，它就看得到跟我一樣的脈絡。</p>
+<p>MCP 設定入口：<a href="https://claude.ai/code#settings/plugins/yours" target="_blank" rel="noopener noreferrer"><code>claude.ai/code#settings/plugins/yours</code></a></p>
+<h2 id="sec-9">8 / 我把產品原則、設計原則和威脅模型寫進程式碼庫</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821797371326959" target="_blank" rel="noopener noreferrer"><code>2135821797371326959</code></a></p></aside>
+<p>另一種我越來越覺得關鍵的脈絡，是我們打造每個產品時遵循的原則。我開始實驗把這些直接放進 repo 裡：</p>
+<ul><li><code>docs/PRODUCT.md</code></li><li><code>docs/DESIGN.md</code></li><li><code>docs/SECURITY.md</code></li></ul>
+<p>這樣可以把原則同時分享給團隊成員和 Claude，讓模型照<strong>我們的方式</strong>做事，而不是照它自己腦補「產品應該長怎樣」的方式去做。</p>
+<p>其中威脅模型（threat models）特別有用——如果沒寫清楚，Claude 會預設最壞情況，變得過度保守。只要把你在資安上真正在乎的邊界寫明白，Claude 做出的決策就會好得多。</p>
+<h2 id="sec-10">9 / 我自動化自己的 Code Review、PR 護航與核准</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821799330050445" target="_blank" rel="noopener noreferrer"><code>2135821799330050445</code></a></p></aside>
+<p>在 Anthropic，我們大部分的 code review、PR 護航（stewarding：修測試、修建構、處理審查留言讓 PR 能順利合併），還有 PR 核准，都是由 Claude 完成的。這不只大幅減輕人類審查的負擔，有點出乎意料的是，它還提升了可靠度跟品質，因為 Claude 審得比人更徹底。</p>
+<p>你可以自己決定要用哪一檔思考強度（effort level），或在 session 裡直接跑 <code>/code-review medium</code>（或任何等級）。想省錢又快，就用 low effort。我個人是把所有 review 都跑在 CI 裡，不過也有人喜歡直接在 Code session 裡跑。</p>
+<p>延伸閱讀：<a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener noreferrer">How the Claude Code team does code review</a></p>
+<p>產品頁面：<a href="https://claude.com/product/code-review" target="_blank" rel="noopener noreferrer">Claude Code Review</a></p>
+<h2 id="sec-11">10 / 我用 Claude 把能優化的東西通通優化</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821801209184764" target="_blank" rel="noopener noreferrer"><code>2135821801209184764</code></a></p></aside>
+<p>從 Opus 4.8 開始，我發現 Claude 在效能優化上強得離譜。我到處都拿它來優化：加速 CI 時間、縮小 bundle 體積、拉高產品效能。這招一定要跟第 4 條（自我驗證）搭著用，讓 Claude 可以自己做 profiling 並端對端實測。</p>
+<p>舉幾個例子：</p>
+<ul><li>「把 90th percentile 的 CI 時間優化到 5 分鐘以內，而且每週持續微調。」</li><li>「讓按下這顆藍色按鈕後，頁面在 500ms 內載入完成。一直迭代測試直到達標為止。」</li></ul>
+<h2 id="sec-12">11 / 我很愛叫 Claude 做解說影片跟互動 Artifacts</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821803000156538" target="_blank" rel="noopener noreferrer"><code>2135821803000156538</code></a></p></aside>
+<p>當我接觸不熟悉的 codebase，或是請 Claude 蓋出複雜系統時，我很喜歡用互動式 artifacts 跟解說影片來抓高層架構。Claude 超會生這些東西！感覺就像跟人站在白板前一起 pair。我可以接著追問，讓 Claude 解釋背後的取捨、關鍵決策、核心系統設計等等。</p>
+<p>我也常常把這些 artifacts 附在 code review 裡，或丟給同事討論技術設計。</p>
+<p>他開源 repo 的範例連結：<a href="https://claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz" target="_blank" rel="noopener noreferrer"><code>claude.ai/code/cshk_01VZTty5FLrbx8apND1fHQ1ZV71VoPrsZAZu2qhLPSMsGz</code></a></p>
+<p>（原貼文附帶 1920×1080 解說影片）</p>
+<h2 id="sec-13">12 / 我會叫 Claude 去做那些「我以為太難」的事</h2>
+<aside class="note"><p>原文連結：<a href="https://x.com/bcherny/status/2135821804933611812" target="_blank" rel="noopener noreferrer"><code>2135821804933611812</code></a></p></aside>
+<p>好，最後一招，也是我覺得大家最容易搞錯的一件事。我們很多人現在用 LLM 的方式，還停留在剛接觸它那時候。但現實是，每過一兩個月就有新模型出來，Claude 一直在變聰明！你可以叫 Opus 5.6 做的事情，跟當初 Opus 4 能做的小任務完全不是同一個量級。</p>
+<p>下次你對 Claude 下 prompt 的時候，試著把你想做的事情再放大一號。不要只叫它修一個測試，叫它修好<strong>全部</strong>測試並維持全綠；不要只叫它修一個 bug，叫它盯著你的回饋佇列、把每個 bug 都修好並驗證；不要只叫它蓋系統裡的一小塊，叫它設計並蓋出<strong>整個系統</strong>，只在關鍵架構決策時拉你回來把關。</p>
+<p>如果 Claude 現在還做不到，沒關係，過一兩個月再試一次。你可能會嚇一跳。</p>
+</article></main>
+<footer>
+<p>本頁為非官方繁體中文翻譯，採台灣用語，由 AI 模型翻譯與核對，未經人工逐句校稿；原文版權屬原作者。若有出入，以 X 原文為準。</p>
+</footer>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視"><button type="button" aria-label="關閉放大檢視">關閉（Esc）</button></div>
+<script>
+(function(){
+  var box=document.getElementById('lightbox'), big=box.querySelector('img')||box.appendChild(document.createElement('img')), btn=box.querySelector('button'), last=null;
+  function open(img){last=img;big.src=img.currentSrc||img.src;big.alt=img.alt;box.classList.add('is-open');btn.focus();}
+  function close(){box.classList.remove('is-open');big.removeAttribute('src');if(last){last.focus();}}
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.addEventListener('click',function(){open(img);});
+    img.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(img);}});
+  });
+  box.addEventListener('click',function(e){if(e.target===box||e.target===btn){close();}});
+  document.addEventListener('keydown',function(e){
+    if(!box.classList.contains('is-open'))return;
+    if(e.key==='Escape'){close();}
+    if(e.key==='Tab'){e.preventDefault();btn.focus();}
+  });
+})();
+</script>
+<script data-polish>
+/* extra_r2.js：完整取代 extra.js 或 extra_r1.js，也可在 extra.js 後執行。純原生、無外部請求。 */
+(function () {
+  "use strict";
+
+  var HABITS = [
+    { n: 1, cat: "exec", label: "執行環境", title: "95% 在 Projects，5% 在 Slack Tag", layer: "Harness", note: "放棄本機狂開終端機分頁，改以專案交辦大任務並調度子代理。", risk: "低（屬介面與編排遷移）" },
+    { n: 2, cat: "exec", label: "執行環境", title: "全部工作移上雲端執行", layer: "Harness", note: "解決筆電待機、worktree 清理與並行 tsc 崩潰。", risk: "中（需評估原始碼出境與雲端鎖定）" },
+    { n: 3, cat: "auto", label: "自主與驗證", title: "全程開啟 Auto Mode", layer: "Harness", note: "用第二個 Claude 取代人工狂按 yes；連續擋 3 次或累計 20 次退回人工。", risk: "高（須搭配沙箱，防間接提示詞注入）" },
+    { n: 4, cat: "auto", label: "自主與驗證", title: "提供 verify 技能讓它自我驗證", layer: "驗證迴圈", note: "最歷久彌新的習慣：在 .claude/skills/ 寫端對端驗證與邊界測試。", risk: "低（大幅提升可靠度）" },
+    { n: 5, cat: "auto", label: "自主與驗證", title: "大量使用 Routines 排程維護", layer: "驗證迴圈", note: "每週自動清 dead code、fuzz 測當機、修 flaky test、優化 CI。", risk: "中（需設 PR 門檻與回滾機制）" },
+    { n: 6, cat: "scale", label: "尺度與認知", title: "只說要什麼，不過度規定步驟", layer: "Context", note: "別再寫死 5 步微管理清單；改成對同事說話的高層目標。", risk: "低（若目標模糊需補原則檔）" },
+    { n: 7, cat: "ctx", label: "脈絡與治理", title: "接上工作工具與 MCP", layer: "Context", note: "常駐 GitHub、Datadog、Slack、BigQuery、Google Docs。", risk: "高（最小權限與機敏資料隔離關鍵）" },
+    { n: 8, cat: "ctx", label: "脈絡與治理", title: "把產品／設計／威脅模型寫進 repo", layer: "Context", note: "維護 docs/PRODUCT.md、DESIGN.md、SECURITY.md。", risk: "低（反而能防止模型過度保守或猜錯）" },
+    { n: 9, cat: "ctx", label: "脈絡與治理", title: "自動化 Code Review 與 PR 核准", layer: "驗證迴圈", note: "多代理審查＋stewarding 修建構；人只守高風險與架構問題。", risk: "高（團隊責任歸屬與回滾速度是前提）" },
+    { n: 10, cat: "auto", label: "自主與驗證", title: "交辦端對端效能最佳化", layer: "驗證迴圈", note: "從 Opus 4.8 起顯著變強；例：把 CI P90 壓進 5 分鐘。", risk: "低（需綁定 #4 的量化指標與驗證）" },
+    { n: 11, cat: "scale", label: "尺度與認知", title: "要求產出解說影片與互動 Artifacts", layer: "Context", note: "進入陌生 repo 或設計評審時，像和資深架構師白板討論。", risk: "低（注意避免把示意圖當規格真相）" },
+    { n: 12, cat: "scale", label: "尺度與認知", title: "刻意派「覺得太難」的大任務", layer: "Model", note: "別停在 Opus 4 的習慣；以 Opus 5.6 規模委派全套測試或系統。", risk: "中（失敗要能及早收斂，勿盲目放權）" }
+  ];
+
+  var TABS = [
+    { id: "all", text: "全部 12 項" },
+    { id: "exec", text: "執行環境 (2)" },
+    { id: "auto", text: "自主與驗證 (4)" },
+    { id: "ctx", text: "脈絡與治理 (3)" },
+    { id: "scale", text: "尺度與認知 (3)" }
+  ];
+
+  var RISK = {
+    "高": { cls: "is-high", text: "高風險" },
+    "中": { cls: "is-mid", text: "中風險" },
+    "低": { cls: "is-low", text: "低風險" }
+  };
+
+  var STORE_KEY = "bcherny_2026_habits_checked"; // 沿用舊版 key，讀者既有勾選不會遺失
+  var VIEW_KEY = "bcherny_2026_habits_view";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // 部分瀏覽器在 file:// 或隱私模式下存取 localStorage 會丟例外
+  function load(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function button(text, onClick) {
+    var btn = el("button", "", text);
+    btn.type = "button";
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function findHeading(text) {
+    var list = document.querySelectorAll("#main h2");
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].textContent.indexOf(text) !== -1) return list[i];
+    }
+    return null;
+  }
+
+  /* 閱讀時間：中文每分鐘 450 字、英數每分鐘 220 詞；不計來源清單與檢核器 */
+  function mountReadingTime() {
+    var byline = document.querySelector("header.hero .byline");
+    var article = document.querySelector("#main > article");
+    if (!byline || !article || document.querySelector(".dg-readtime")) return;
+    var text = "";
+    for (var node = article.firstElementChild; node; node = node.nextElementSibling) {
+      if (node.tagName === "H2" && node.textContent.trim() === "來源清單") break;
+      if (node.id !== "habit-explorer") text += node.textContent + " ";
+    }
+    var han = (text.match(/[\u3400-\u9fff]/g) || []).length;
+    var words = (text.match(/[A-Za-z0-9][A-Za-z0-9.,'%\/_-]*/g) || []).length;
+    var minutes = Math.max(1, Math.round(han / 450 + words / 220));
+    byline.insertAdjacentElement("afterend", el("p", "dg-readtime", "預估閱讀時間（約 " + minutes + " 分鐘）"));
+  }
+
+  /* 把「一、」包進 span 供排版懸掛；h2 的 textContent 維持不變 */
+  function markNumerals() {
+    document.querySelectorAll("#main > article > h2").forEach(function (h2) {
+      var first = h2.firstChild;
+      if (!first || first.nodeType !== 3) return;
+      var match = /^[一二三四五六七八九十]+、/.exec(first.nodeValue);
+      if (!match) return;
+      first.nodeValue = first.nodeValue.slice(match[0].length);
+      h2.insertBefore(el("span", "dg-num", match[0]), first);
+    });
+  }
+
+  function mountExplorer() {
+    var host = document.getElementById("habit-explorer");
+    if (!host) {
+      var heading = findHeading("12 習慣互動檢核器");
+      if (!heading) return;
+      host = el("div");
+      host.id = "habit-explorer";
+      (heading.nextElementSibling || heading).insertAdjacentElement("afterend", host);
+    }
+    host.textContent = "";
+    host.className = "dg-explorer";
+
+    var checked = load(STORE_KEY) || {};
+    var items = [];
+
+    var head = el("div", "dg-explorer-head");
+    var title = el("h3", "dg-explorer-title", "互動檢核器：12 個 Claude Code 習慣分層篩選");
+    title.id = "dg-explorer-title";
+    var score = el("span", "dg-explorer-score");
+    score.setAttribute("aria-live", "polite");
+    head.appendChild(title);
+    head.appendChild(score);
+    host.setAttribute("role", "region");
+    host.setAttribute("aria-labelledby", title.id);
+
+    var meter = el("div", "dg-meter");
+    meter.setAttribute("role", "progressbar");
+    meter.setAttribute("aria-label", "習慣實踐進度");
+    meter.setAttribute("aria-valuemin", "0");
+    meter.setAttribute("aria-valuemax", String(HABITS.length));
+
+    var tabs = el("div", "dg-tabs");
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "依類別篩選習慣");
+    var views = el("div", "dg-views");
+    views.setAttribute("role", "group");
+    views.setAttribute("aria-label", "切換檢視方式");
+    var filterStatus = el("p", "dg-sr");
+    filterStatus.setAttribute("role", "status");
+    var grid = el("div", "dg-grid");
+
+    function render() {
+      var done = 0;
+      items.forEach(function (item) {
+        var on = !!checked[item.habit.n];
+        if (on) done++;
+        item.box.checked = on;
+        item.card.classList.toggle("is-done", on);
+        item.segment.classList.toggle("is-on", on);
+      });
+      score.textContent = "已實踐 " + done + " / " + HABITS.length + " 項";
+      meter.setAttribute("aria-valuenow", String(done));
+      meter.setAttribute("aria-valuetext", score.textContent);
+    }
+
+    HABITS.forEach(function (h) {
+      var card = el("article", "dg-card");
+      var risk = RISK[h.risk.charAt(0)];
+      var heading = el("h4", "dg-card-title", h.title);
+      heading.id = "dg-habit-" + h.n;
+      card.setAttribute("aria-labelledby", heading.id);
+
+      var label = el("label", "dg-check-label");
+      var box = el("input");
+      box.type = "checkbox";
+      box.setAttribute("aria-describedby", heading.id);
+      box.addEventListener("change", function () {
+        checked[h.n] = box.checked;
+        save(STORE_KEY, checked);
+        render();
+      });
+      label.appendChild(box);
+      label.appendChild(el("span", "", "我已採用這項做法"));
+
+      card.appendChild(el("span", "dg-card-num", "#" + h.n));
+      card.appendChild(el("span", "dg-card-tag", h.label + " · " + h.layer));
+      card.appendChild(el("span", "dg-risk " + risk.cls, risk.text));
+      card.appendChild(heading);
+      card.appendChild(el("p", "dg-card-meta dg-card-note", h.note));
+      card.appendChild(el("p", "dg-card-meta dg-card-risk", "治理風險：" + h.risk));
+      card.appendChild(label);
+      grid.appendChild(card);
+
+      var segment = el("span");
+      meter.appendChild(segment);
+      items.push({ habit: h, card: card, box: box, segment: segment });
+    });
+
+    function press(group, active) {
+      group.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b === active));
+      });
+    }
+
+    TABS.forEach(function (t) {
+      var tab = button(t.text, function () {
+        var shown = 0;
+        press(tabs, tab);
+        items.forEach(function (item) {
+          var match = t.id === "all" || item.habit.cat === t.id;
+          item.card.hidden = !match;
+          if (match) shown++;
+        });
+        filterStatus.textContent = "目前顯示 " + shown + " 項";
+      });
+      tab.className = "dg-tab";
+      tabs.appendChild(tab);
+    });
+    press(tabs, tabs.firstChild);
+
+    function setView(isList) {
+      grid.classList.toggle("is-list", isList);
+      press(views, isList ? listBtn : cardBtn);
+    }
+    var cardBtn = button("卡片", function () { setView(false); save(VIEW_KEY, "grid"); });
+    var listBtn = button("清單", function () { setView(true); save(VIEW_KEY, "list"); });
+    views.appendChild(cardBtn);
+    views.appendChild(listBtn);
+    setView(load(VIEW_KEY) === "list");
+
+    var reset = button("重設勾選", function () {
+      checked = {};
+      save(STORE_KEY, checked);
+      render();
+    });
+    reset.className = "dg-reset";
+
+    var actions = el("div", "dg-actions");
+    actions.appendChild(views);
+    actions.appendChild(reset);
+    var toolbar = el("div", "dg-toolbar");
+    toolbar.appendChild(tabs);
+    toolbar.appendChild(actions);
+
+    [head, meter, toolbar, filterStatus, grid].forEach(function (part) { host.appendChild(part); });
+    render();
+  }
+
+  function mountFab() {
+    if (document.getElementById("dg-fab")) return;
+    var checker = findHeading("12 習慣互動檢核器");
+    var conclusion = findHeading("結論");
+    var fab = el("nav");
+    fab.id = "dg-fab";
+    fab.setAttribute("aria-label", "快捷跳轉");
+    function add(text, hash) {
+      var link = el("a", "", text);
+      link.href = hash;
+      fab.appendChild(link);
+    }
+    if (checker) add("互動檢核器", "#" + checker.id);
+    if (conclusion) add("結論", "#" + conclusion.id);
+    add("回到頂部", "#top");
+    document.body.appendChild(fab);
+    document.body.classList.add("has-dg-fab");
+  }
+
+  /* 進度線與 scroll spy 共用一個 passive listener，每個 frame 最多更新一次 */
+  function mountScroll() {
+    if (document.getElementById("dg-progress")) return;
+    var bar = el("div");
+    bar.id = "dg-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+
+    var list = document.querySelector("nav.toc ul");
+    var sections = [];
+    document.querySelectorAll("nav.toc a[href^='#']").forEach(function (link) {
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (target) sections.push({ link: link, target: target });
+    });
+
+    var current = null;
+    var queued = false;
+
+    function activate(link) {
+      if (link === current) return;
+      if (current) {
+        current.classList.remove("is-active");
+        current.removeAttribute("aria-current");
+      }
+      current = link;
+      link.classList.add("is-active");
+      link.setAttribute("aria-current", "location");
+      // 只捲導覽列本身，避免干擾頁面垂直捲動
+      var a = link.getBoundingClientRect();
+      var b = list.getBoundingClientRect();
+      list.scrollTo({
+        left: list.scrollLeft + a.left - b.left - (b.width - a.width) / 2,
+        behavior: reduceMotion.matches ? "auto" : "smooth"
+      });
+    }
+
+    function update() {
+      queued = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.clipPath = "inset(0 " + (100 - ratio * 100).toFixed(2) + "% 0 0)";
+      if (!sections.length) return;
+      var active = sections[0];
+      if (max > 0 && window.scrollY >= max - 2) {
+        active = sections[sections.length - 1]; // 末節太短、捲不到頂端時仍能標記
+      } else {
+        sections.forEach(function (s) {
+          if (s.target.getBoundingClientRect().top <= 130) active = s;
+        });
+      }
+      activate(active.link);
+    }
+
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    }
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue, { passive: true });
+    window.addEventListener("load", queue);
+    update();
+  }
+
+  /* 揭示只看位置：top < 視窗高 * 1.05 就揭示，已捲過上方的元素也算。
+     IntersectionObserver 在元素從視窗下方直接跳到上方時不會觸發，所以不採用。
+     點錨點或高速捲動時，一次揭示全部剩餘元素且不播過場。 */
+  function mountReveal() {
+    if (reduceMotion.matches) return;
+    var FAST = 2.5; // px/ms，高於一般閱讀捲動
+    var pending = [];
+    var queued = false;
+    var lastY = window.scrollY;
+    var lastT = performance.now();
+
+    function nearView(rect) { return rect.top < window.innerHeight * 1.05; }
+
+    document.querySelectorAll(
+      "#main > article > h2, #main > article > figure, #main > article > aside, #main > article > section, #main > article > .table-scroll"
+    ).forEach(function (node) {
+      if (nearView(node.getBoundingClientRect())) return;
+      node.classList.add("dg-reveal");
+      pending.push(node);
+    });
+
+    function show(node, instant) {
+      if (instant) node.classList.add("is-now");
+      node.classList.add("is-in");
+    }
+
+    function revealAll() {
+      pending.forEach(function (node) { show(node, true); });
+      pending = [];
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+    }
+
+    function check() {
+      queued = false;
+      if (!pending.length) return;
+      var now = performance.now();
+      var distance = Math.abs(window.scrollY - lastY);
+      var speed = distance / Math.max(16, now - lastT);
+      lastY = window.scrollY;
+      lastT = now;
+      if (speed > FAST || distance > window.innerHeight) { revealAll(); return; }
+      pending = pending.filter(function (node) {
+        var rect = node.getBoundingClientRect();
+        if (!nearView(rect)) return true;
+        show(node, rect.bottom < 0);
+        return false;
+      });
+    }
+
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(check);
+    }
+
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue, { passive: true });
+    window.addEventListener("load", queue);
+    window.addEventListener("hashchange", revealAll);
+    document.addEventListener("click", function (event) {
+      if (event.target.closest("a[href^='#']")) revealAll();
+    });
+  }
+
+  function init() {
+    mountReadingTime();
+    markNumerals();
+    mountExplorer();
+    mountFab();
+    mountScroll();
+    mountReveal();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>

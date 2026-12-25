@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-label="2025 至 2026 年 Boris Cherny 的 Claude Code 工作流演進時間軸">
+  <title>2025–2026 工作流演進：從本機終端機多開到雲端自治專案</title>
+  <desc>四個關鍵里程碑：2025 年 5 月本機 CLI 教學、2026 年 1 月多開 5 個本機分頁與 git checkout、2026 年 5–6 月 Auto Mode 與迴圈驗證普及、2026 年 12 月 95% 移至雲端 Projects 並自動化審查與例行維護。</desc>
+  <defs>
+    <style>
+      .ev-card { opacity: 0.35; animation: evIn 0.5s ease-out forwards; }
+      .ev-c1 { animation-delay: 0.1s; }
+      .ev-c2 { animation-delay: 0.35s; }
+      .ev-c3 { animation-delay: 0.6s; }
+      .ev-c4 { animation-delay: 0.85s; }
+      .ev-line { opacity: 0.4; animation: evIn 0.4s ease-out 0.2s forwards; }
+      @keyframes evIn { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        .ev-card, .ev-line { opacity: 1 !important; animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="500" rx="12" fill="#f8fafc" stroke="#cfd6e0" stroke-width="2"/>
+  <text x="60" y="64" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="26" font-weight="800" fill="#111318">Claude Code 工作流一年半演進軸（2025.05–2026.12）</text>
+  <text x="60" y="96" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">從本機手動切換終端機分頁，走向雲端非同步委派與自動驗證</text>
+
+  <!-- Main spine -->
+  <line class="ev-line" x1="120" y1="185" x2="1080" y2="185" stroke="#0038ff" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Node 1: 2025.05 -->
+  <g class="ev-card ev-c1">
+    <circle cx="170" cy="185" r="14" fill="#464e5e" stroke="#ffffff" stroke-width="4"/>
+    <rect x="60" y="220" width="245" height="225" rx="8" fill="#ffffff" stroke="#cfd6e0" stroke-width="2"/>
+    <rect x="60" y="220" width="245" height="44" rx="8" fill="#464e5e"/>
+    <text x="182" y="250" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="20" font-weight="700" fill="#ffffff">2025 年 5 月</text>
+    <text x="82" y="302" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="19" font-weight="700" fill="#111318">本機 CLI 入門期</text>
+    <text x="82" y="340" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">30 分鐘官方教學</text>
+    <text x="82" y="372" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">聚焦快捷鍵與指令</text>
+    <text x="82" y="404" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">人類逐步盯場執行</text>
+  </g>
+
+  <!-- Node 2: 2026.01 -->
+  <g class="ev-card ev-c2">
+    <circle cx="455" cy="185" r="14" fill="#1f5f99" stroke="#ffffff" stroke-width="4"/>
+    <rect x="335" y="220" width="245" height="225" rx="8" fill="#ffffff" stroke="#cfd6e0" stroke-width="2"/>
+    <rect x="335" y="220" width="245" height="44" rx="8" fill="#1f5f99"/>
+    <text x="457" y="250" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="20" font-weight="700" fill="#ffffff">2026 年 1 月</text>
+    <text x="357" y="302" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="19" font-weight="700" fill="#111318">多開分頁平行期</text>
+    <text x="357" y="340" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">5 個本機終端機分頁</text>
+    <text x="357" y="372" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">共用 CLAUDE.md</text>
+    <text x="357" y="404" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">手機 web 雙向交接</text>
+  </g>
+
+  <!-- Node 3: 2026.05-06 -->
+  <g class="ev-card ev-c3">
+    <circle cx="740" cy="185" r="14" fill="#0f7b6c" stroke="#ffffff" stroke-width="4"/>
+    <rect x="610" y="220" width="245" height="225" rx="8" fill="#ffffff" stroke="#cfd6e0" stroke-width="2"/>
+    <rect x="610" y="220" width="245" height="44" rx="8" fill="#0f7b6c"/>
+    <text x="732" y="250" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="20" font-weight="700" fill="#ffffff">2026 年 5–6 月</text>
+    <text x="632" y="302" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="19" font-weight="700" fill="#111318">自動模式與迴圈期</text>
+    <text x="632" y="340" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">宣稱不再手寫程式</text>
+    <text x="632" y="372" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">Auto Mode 減疲勞</text>
+    <text x="632" y="404" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">精簡脈絡與驗證迴圈</text>
+  </g>
+
+  <!-- Node 4: 2026.12 -->
+  <g class="ev-card ev-c4">
+    <circle cx="1015" cy="185" r="16" fill="#0038ff" stroke="#ffffff" stroke-width="4"/>
+    <rect x="885" y="220" width="255" height="225" rx="8" fill="#ffffff" stroke="#0038ff" stroke-width="3"/>
+    <rect x="885" y="220" width="255" height="44" rx="8" fill="#0038ff"/>
+    <text x="1012" y="250" text-anchor="middle" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="20" font-weight="700" fill="#ffffff">2026 年 12 月</text>
+    <text x="907" y="302" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="19" font-weight="700" fill="#111318">雲端專案自治期</text>
+    <text x="907" y="340" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">95% 移至 Projects</text>
+    <text x="907" y="372" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">Routines 例行維護</text>
+    <text x="907" y="404" font-family="PingFang TC, Noto Sans TC, sans-serif" font-size="18" fill="#464e5e">自動化審查與威脅模型</text>
+  </g>
+</svg>
